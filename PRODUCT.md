@@ -29,14 +29,14 @@ Frente a gestores de tareas digitales genéricos o hojas de cálculo propensas a
 
 ## Capabilities and Constraints
 
-- Inventario base de 120 archivadores categorizados por Empresa, Mes, Año, Banco, Tipo contable y Ubicación.
-- Traducción automática del término contable "CyB" a "Compras y Bancos".
-- Vistas operativas triples: Tabla Contable (Libro Mayor), Lomos de Archivador (con código de color y ojal de tiro), y Cajas de Almacén (con cubicaje por caja C1, C2).
-- Traslados masivos de ubicación física para lotes filtrados o seleccionados manualmente.
-- Generación asistida de descripciones estandarizadas con libertad de edición manual.
-- Exportación a CSV con codificación UTF-8 con BOM para visualización perfecta en Excel sin errores de tildes ni la letra "ñ".
-- Almacenamiento local autónomo en el navegador (`localStorage`) con opción de restablecimiento al dataset original.
-- Funcionamiento 100% offline y compatible para incrustación directa en Google Sites.
+- Inventario de archivadores categorizados por Empresa, Mes, Año, Banco, Tipo contable y Ubicación (351 registros base), más un módulo separado de Hojas Legalizadas / Membretadas (6 bloques iniciales de `MEMBRETADA`, 1,100 folios en Estante Izquierdo).
+- Traducción automática del término contable "CyB" a "Compras y Bancos" y control notarial de folios sueltos (Notaría, RUC, Registro Cronológico, Fecha de Legalización y Rango de Folios).
+- Vistas operativas especializadas: Tabla Contable, Lomos de Archivador y Cajas de Almacén en Archivadores; Fichas Notariales y Tabla Contable en Hojas Legalizadas.
+- Traslados masivos de ubicación física para lotes filtrados o seleccionados manualmente y generación asistida de descripciones.
+- Exportación a CSV con codificación UTF-8 con BOM para visualización en Excel sin errores de tildes ni la letra "ñ".
+- Generación e impresión en PDF de etiquetas de custodia para cajas y carátulas de sobres para hojas legalizadas (reemplazo de post-its adhesivos con numeración de lote ZIP en esquina).
+- Almacenamiento local en el navegador (`localStorage`) y sincronización compartida en tiempo real con Firebase Realtime Database (`/archivadores.json` y `/membretadas.json`), con opción de restablecimiento al dataset oficial de cada módulo.
+- Funcionamiento compatible para incrustación directa vía `<iframe>` en Google Sites.
 
 ## Brand Commitments
 

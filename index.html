@@ -425,16 +425,107 @@
     .top-masthead {
       background: var(--surface);
       border-bottom: 1px solid var(--rule-fine);
-      padding: 1.25rem 2.25rem;
+      padding: 0;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
       position: sticky;
       top: 0;
       z-index: 30;
-      gap: 1.25rem;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .module-selector-bar {
+      background: var(--surface-warm);
+      border-bottom: 1px solid var(--rule-fine);
+      padding: 0.55rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
       flex-wrap: wrap;
       transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .module-selector-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .module-selector-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.76rem;
+      color: var(--ink-tertiary);
+      margin-right: 0.15rem;
+    }
+
+    .module-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.38rem 0.85rem;
+      min-height: 36px;
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      border: 1px solid var(--rule-medium);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .module-tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink-primary);
+    }
+
+    .module-tab-btn.active {
+      background: var(--sidebar-bg);
+      color: #F8F5EE;
+      border-color: var(--gold);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .module-count-pill {
+      font-family: var(--font-serif);
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule-fine);
+    }
+
+    .module-tab-btn.active .module-count-pill {
+      background: rgba(223, 177, 91, 0.2);
+      color: #F5D38A;
+      border-color: rgba(223, 177, 91, 0.45);
+    }
+
+    .module-quick-summary {
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .masthead-main-row {
+      padding: 1.05rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
     }
 
     .menu-toggle {
@@ -630,12 +721,12 @@
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-subtle);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       overflow: hidden;
     }
 
     .ledger-metric {
-      padding: 1.25rem 1.5rem;
+      padding: 1.05rem 1.15rem;
       border-right: 1px solid var(--rule-fine);
       display: flex;
       flex-direction: column;
@@ -1419,7 +1510,13 @@
         display: block;
       }
       .top-masthead {
-        padding: 1rem 1.25rem;
+        padding: 0;
+      }
+      .module-selector-bar {
+        padding: 0.5rem 1.25rem;
+      }
+      .masthead-main-row {
+        padding: 0.9rem 1.25rem;
       }
       .content-area {
         padding: 1.25rem;
@@ -1427,6 +1524,10 @@
     }
 
     @media (max-width: 640px) {
+      .module-tab-btn {
+        min-height: 44px;
+        padding: 0.45rem 0.75rem;
+      }
       .form-row {
         grid-template-columns: 1fr;
       }
@@ -1761,6 +1862,468 @@
       }
     }
 
+    /* ==========================================================================
+       MÓDULO HOJAS LEGALIZADAS (MEMBRETADAS) & CARÁTULA PDF
+       ========================================================================== */
+    .mem-banner {
+      background: var(--surface);
+      border: 1px solid var(--rule-medium);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.45rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .mem-banner-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .mem-banner-desc {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .mem-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem;
+    }
+
+    #memTableViewSection .ledger-table th,
+    #memTableViewSection .ledger-table td {
+      padding: 0.6rem 0.68rem;
+    }
+    #memTableViewSection .badge-empresa {
+      white-space: normal;
+      line-height: 1.25;
+      max-width: 210px;
+    }
+
+    .folio-block-card {
+      background: var(--surface);
+      border: 1px solid var(--rule-medium);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.25rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-subtle);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .folio-block-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-elevated);
+      transform: translateY(-2px);
+    }
+
+    .mem-zip-stamp {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.9rem;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule-medium);
+      background: var(--surface-warm);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      letter-spacing: 0.03em;
+    }
+
+    .mem-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      padding-right: 4.5rem;
+    }
+
+    .mem-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.28;
+    }
+
+    .mem-card-subtitle {
+      font-size: 0.74rem;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .mem-ledger-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--rule-fine);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .mem-sheets-stat {
+      padding-right: 0.9rem;
+      border-right: 1px solid var(--rule-medium);
+      text-align: center;
+      min-width: 92px;
+    }
+
+    .mem-sheets-num {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .mem-sheets-caption {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .mem-notary-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.24rem;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+
+    .mem-notary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .mem-notary-label {
+      color: var(--ink-tertiary);
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    .mem-notary-val {
+      color: var(--ink-primary);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .badge-estado-disponible {
+      background: rgba(49, 91, 62, 0.12);
+      color: #315B3E;
+      border-color: #315B3E;
+    }
+    html[data-theme="dark"] .badge-estado-disponible {
+      background: rgba(82, 168, 108, 0.16);
+      color: #8CD4A0;
+      border-color: #52A86C;
+    }
+    .badge-estado-en-uso {
+      background: rgba(179, 134, 34, 0.14);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+    .badge-estado-agotado {
+      background: rgba(192, 57, 43, 0.12);
+      color: #C0392B;
+      border-color: #C0392B;
+    }
+
+    /* CARÁTULA PDF (Reemplazo de Post-it con ZIP en esquina) */
+    .caratula-sheet {
+      background: #FFFFFF !important;
+      color: #0D1627 !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      box-sizing: border-box;
+      margin: 0 auto 1.25rem;
+      font-family: var(--font-sans);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .caratula-size-a5 {
+      width: 100%;
+      max-width: 495px;
+      min-height: 640px;
+      padding: 1.2rem;
+    }
+    .caratula-size-postit {
+      width: 100%;
+      max-width: 395px;
+      min-height: 515px;
+      padding: 0.65rem;
+    }
+    .caratula-size-a4 {
+      width: 100%;
+      max-width: 580px;
+      min-height: 775px;
+      padding: 1.7rem;
+    }
+    .caratula-cut-guide {
+      border: 1.5px dashed #94A3B8;
+    }
+    .caratula-frame {
+      border: 2px solid #0D1627;
+      padding: 1.15rem 1.2rem;
+      flex: 1;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      position: relative;
+      background: #FFFFFF;
+      color: #0D1627;
+    }
+    .caratula-size-postit .caratula-frame {
+      padding: 0.65rem 0.75rem;
+      gap: 0.4rem;
+    }
+    .caratula-size-postit .caratula-header {
+      padding-bottom: 0.4rem;
+    }
+    .caratula-size-postit .caratula-company-box {
+      padding: 0.35rem 0.55rem;
+    }
+    .caratula-size-postit .caratula-company-name {
+      font-size: 0.98rem;
+    }
+    .caratula-size-postit .caratula-company-sub {
+      font-size: 0.62rem;
+    }
+    .caratula-size-postit .caratula-folio-cell {
+      padding: 0.35rem 0.45rem;
+    }
+    .caratula-size-postit .caratula-notarial-grid {
+      padding: 0.38rem 0.55rem;
+      gap: 0.28rem 0.5rem;
+    }
+    .caratula-size-postit .caratula-notarial-val {
+      font-size: 0.68rem;
+    }
+    .caratula-size-postit .caratula-notes-box {
+      padding: 0.28rem 0.45rem;
+      font-size: 0.62rem;
+    }
+    .caratula-size-postit .caratula-control-footer {
+      padding-top: 0.35rem;
+      gap: 0.3rem;
+    }
+    .caratula-zip-corner {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.14rem 0.4rem;
+      border: 1px solid #94A3B8;
+      border-radius: 2px;
+      background: #F8FAFC;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+      line-height: 1.2;
+    }
+    .caratula-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding-right: 4.5rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px solid #0D1627;
+    }
+    .caratula-kicker {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #B38622;
+      text-transform: uppercase;
+      padding-right: 4.5rem;
+    }
+    .caratula-company-box {
+      border-left: 5px solid #B38622;
+      background: #FAF8F5;
+      padding: 0.6rem 0.8rem;
+      border-top: 1px solid #E2D9C8;
+      border-right: 1px solid #E2D9C8;
+      border-bottom: 1px solid #E2D9C8;
+    }
+    .caratula-company-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .caratula-company-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #090F1B;
+      line-height: 1.2;
+      margin-top: 0.12rem;
+    }
+    .caratula-company-sub {
+      font-size: 0.7rem;
+      color: #334155;
+      margin-top: 0.18rem;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+    .caratula-book-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #090F1B;
+      line-height: 1.15;
+    }
+    .caratula-size-postit .caratula-book-title {
+      font-size: 1.12rem;
+    }
+    .caratula-book-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 0.15rem;
+    }
+    .caratula-folio-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border: 1.5px solid #0D1627;
+      background: #FAF8F5;
+    }
+    .caratula-folio-cell {
+      padding: 0.55rem 0.65rem;
+      border-right: 1px solid #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .caratula-folio-cell:last-child {
+      border-right: none;
+    }
+    .caratula-cell-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .caratula-cell-value {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #090F1B;
+      line-height: 1.15;
+      margin-top: 0.12rem;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+    .caratula-size-postit .caratula-cell-value {
+      font-size: 0.98rem;
+    }
+    .caratula-cell-note {
+      font-size: 0.64rem;
+      color: #475569;
+      margin-top: 0.1rem;
+    }
+    .caratula-notarial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem 0.75rem;
+      border: 1px solid #CBD5E1;
+      border-radius: 3px;
+      padding: 0.55rem 0.75rem;
+      background: #FFFFFF;
+    }
+    .caratula-notarial-val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #090F1B;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum";
+    }
+    .caratula-notes-box {
+      border-left: 3px solid #B38622;
+      background: #F8FAFC;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.7rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+    .caratula-control-footer {
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid #0D1627;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .caratula-usage-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-size: 0.66rem;
+      color: #1E293B;
+      background: #F8FAFC;
+      border: 1px dashed #94A3B8;
+      padding: 0.35rem 0.55rem;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 640px) {
+      .mem-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .mem-ledger-box {
+        grid-template-columns: 1fr;
+      }
+      .mem-sheets-stat {
+        border-right: none;
+        border-bottom: 1px solid var(--rule-medium);
+        padding-right: 0;
+        padding-bottom: 0.5rem;
+      }
+    }
+    @media print {
+      .caratula-sheet {
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .caratula-sheet.print-page-break {
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -1781,12 +2344,13 @@
         </div>
       </div>
       <div class="brand-meta-strip">
-        <span>Control de Archivo Físico</span>
-        <span class="count-pill-gold" id="sidebarTotalBadge">120 volúmenes</span>
+        <span id="sidebarMetaLabel">Control de Archivo Físico</span>
+        <span class="count-pill-gold" id="sidebarTotalBadge">351 volúmenes</span>
       </div>
     </div>
 
     <div class="sidebar-scroll">
+      <div id="sidebarFiltersArchivadores" style="display:flex; flex-direction:column; gap:1.25rem;">
       <!-- Search Input -->
       <div class="search-box-wrap">
         <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1910,6 +2474,91 @@
           <option value="__SIN_BANCO__">Sin Banco especificado</option>
         </select>
       </div>
+      </div>
+
+      <!-- SIDEBAR FILTERS: HOJAS LEGALIZADAS (MEMBRETADAS) -->
+      <div id="sidebarFiltersMembretadas" style="display:none; flex-direction:column; gap:1.25rem;">
+        <div class="search-box-wrap">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <label for="memSearchInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Buscar hojas legalizadas</label>
+          <input type="text" id="memSearchInput" class="search-input" placeholder="Buscar empresa, notaría, libro, RUC, ZIP..." oninput="handleMemSearchInput()" aria-label="Buscar bloques de hojas legalizadas">
+          <button id="memSearchClearBtn" class="search-clear" onclick="clearMemSearch()">&times;</button>
+        </div>
+
+        <button class="btn-reset-filters" onclick="resetMembretadaFilters()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Restablecer Filtros (<span id="memActiveFiltersCount">0</span>)
+        </button>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Ubicación Física</span>
+          </div>
+          <select id="memFilterUbicacion" class="filter-select" onchange="applyMembretadaFilters()">
+            <option value="">Todas las Ubicaciones</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Notaría</span>
+          </div>
+          <select id="memFilterNotaria" class="filter-select" onchange="applyMembretadaFilters()">
+            <option value="">Todas las Notarías</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Libro Contable</span>
+            <div class="filter-action-links">
+              <button class="filter-action-btn" onclick="toggleAllMemLibros(true)">Todos</button>
+              <span style="color:#3C4F72">|</span>
+              <button class="filter-action-btn" onclick="toggleAllMemLibros(false)">Ninguno</button>
+            </div>
+          </div>
+          <div class="checkbox-list" id="memLibroCheckboxList"></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Empresas</span>
+            <div class="filter-action-links">
+              <button class="filter-action-btn" onclick="toggleAllMemEmpresas(true)">Todas</button>
+              <span style="color:#3C4F72">|</span>
+              <button class="filter-action-btn" onclick="toggleAllMemEmpresas(false)">Ninguna</button>
+            </div>
+          </div>
+          <div class="checkbox-list" id="memEmpresaCheckboxList"></div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Año de Legalización</span>
+          </div>
+          <select id="memFilterAnio" class="filter-select" onchange="applyMembretadaFilters()">
+            <option value="">Todos los Años</option>
+          </select>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-header">
+            <span>Estado del Bloque</span>
+          </div>
+          <select id="memFilterEstado" class="filter-select" onchange="applyMembretadaFilters()">
+            <option value="">Todos los Estados</option>
+            <option value="Disponible">Disponible</option>
+            <option value="En uso">En uso</option>
+            <option value="Agotado">Agotado</option>
+          </select>
+        </div>
+      </div>
     </div>
   </aside>
 
@@ -1917,8 +2566,36 @@
   <main class="app-main" id="appMain">
     <!-- Topbar Masthead -->
     <header class="top-masthead">
+      <!-- Dedicated Module Selector Bar -->
+      <nav class="module-selector-bar" aria-label="Selector de módulo de custodia">
+        <div class="module-selector-group">
+          <span class="module-selector-caption">Módulo activo:</span>
+          <button type="button" class="module-tab-btn active" id="btnModuleArchivadores" onclick="switchModule('archivadores')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+            Archivadores
+            <span class="module-count-pill" id="modCountArchivadores">351</span>
+          </button>
+          <button type="button" class="module-tab-btn" id="btnModuleMembretadas" onclick="switchModule('membretadas')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="14" y2="17"/>
+            </svg>
+            Hojas Legalizadas
+            <span class="module-count-pill" id="modCountMembretadas">6</span>
+          </button>
+        </div>
+        <div class="module-quick-summary" id="moduleQuickSummary">
+          Sincronizado con Firebase RTDB
+        </div>
+      </nav>
+
+      <div class="masthead-main-row">
       <div style="display:flex; align-items:center; gap:0.85rem;">
-        <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileSidebar()" title="Abrir Filtros" aria-expanded="false" aria-label="Abrir panel de filtros de archivadores">
+        <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileSidebar()" title="Abrir Filtros" aria-expanded="false" aria-label="Abrir panel de filtros">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <line x1="3" y1="12" x2="21" y2="12"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
@@ -1926,14 +2603,14 @@
           </svg>
         </button>
         <div class="masthead-title-wrap">
-          <h1>Registro & Custodia Documental</h1>
-          <p class="masthead-subtitle">Custodia y auditoría de comprobantes contables, tributarios y bancarios</p>
+          <h1 id="mastheadTitle">Registro &amp; Custodia Documental</h1>
+          <p class="masthead-subtitle" id="mastheadSubtitle">Custodia y auditoría de comprobantes contables, tributarios y bancarios</p>
         </div>
       </div>
 
       <div class="masthead-actions">
-        <!-- View Switcher -->
-        <div class="view-switcher">
+        <!-- View Switcher: Archivadores -->
+        <div class="view-switcher" id="archivadoresViewSwitcher">
           <button class="view-btn active" id="btnViewTable" onclick="switchView('table')">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M3 3h18v18H3z"/>
@@ -1959,18 +2636,52 @@
           </button>
         </div>
 
+        <!-- View Switcher: Hojas Legalizadas -->
+        <div class="view-switcher" id="membretadasViewSwitcher" style="display:none;">
+          <button class="view-btn active" id="btnMemViewCards" onclick="switchMemView('cards')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Fichas
+          </button>
+          <button class="view-btn" id="btnMemViewTable" onclick="switchMemView('table')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 3h18v18H3z"/>
+              <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+            </svg>
+            Tabla
+          </button>
+        </div>
+
         <!-- Light / Dark Mode Toggle -->
         <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Alternar Modo Claro / Modo Oscuro">
           <span id="themeToggleIcon">🌙</span>
           <span id="themeToggleLabel">Modo Oscuro</span>
         </button>
 
-        <button class="btn btn-gold" onclick="openAddModal()">
+        <!-- Actions: Archivadores -->
+        <button class="btn btn-gold" id="btnArchAdd" onclick="openAddModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="12" y1="5" x2="12" y2="19"/>
             <line x1="5" y1="12" x2="19" y2="12"/>
           </svg>
           Nuevo Archivador
+        </button>
+
+        <!-- Actions: Hojas Legalizadas -->
+        <button class="btn btn-linen" id="btnMemPrintAll" onclick="openCaratulaModal('__TODAS__')" style="display:none;" title="Imprimir o guardar en PDF las carátulas para reemplazar post-its">
+          🏷️ Carátulas PDF
+        </button>
+
+        <button class="btn btn-gold" id="btnMemAdd" onclick="openMembretadaAddModal()" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Nuevo Bloque
         </button>
 
         <button class="btn btn-linen" onclick="exportToCSV()" title="Descargar como CSV para Excel">
@@ -1991,10 +2702,12 @@
           </svg>
         </button>
       </div>
+      </div>
     </header>
 
     <!-- Content Area -->
     <div class="content-area">
+      <div id="archivadoresModuleSection" style="display:flex; flex-direction:column; gap:1.5rem;">
       <!-- EDITORIAL LEDGER SUMMARY STRIP -->
       <section class="ledger-summary-strip">
         <div class="ledger-metric">
@@ -2126,6 +2839,114 @@
           No hay ningún archivador que coincida con los criterios de búsqueda o filtros seleccionados.
         </p>
         <button class="btn btn-gold" onclick="resetAllFilters()" style="margin-top:1rem;">Restablecer Filtros</button>
+      </div>
+      </div>
+
+      <!-- ======================================================================
+           MÓDULO SEPARADO: HOJAS LEGALIZADAS (MEMBRETADAS)
+           ====================================================================== -->
+      <div id="membretadasModuleSection" style="display:none; flex-direction:column; gap:1.5rem;">
+        <section class="ledger-summary-strip">
+          <div class="ledger-metric">
+            <div class="ledger-metric-num" id="memStatBlocksCount">0</div>
+            <div class="ledger-metric-label">Bloques en Custodia</div>
+          </div>
+
+          <div class="ledger-metric">
+            <div class="ledger-metric-num" id="memStatTotalSheets" style="color:var(--gold);">0</div>
+            <div class="ledger-metric-label">Total Hojas Legalizadas</div>
+          </div>
+
+          <div class="ledger-metric">
+            <div class="ledger-metric-num" id="memStatFilteredCount">0 de 0</div>
+            <div class="ledger-metric-label">Coinciden con Criterio</div>
+          </div>
+
+          <div class="ledger-metric">
+            <div class="ledger-metric-num" id="memStatCompaniesCount">0</div>
+            <div class="ledger-metric-label">Empresas Titulares</div>
+          </div>
+
+          <div class="ledger-metric">
+            <div class="ledger-metric-num" id="memStatNotariesCount">0</div>
+            <div class="ledger-metric-label">Notarías Registradas</div>
+          </div>
+        </section>
+
+        <section class="mem-banner">
+          <div>
+            <h2 class="mem-banner-title">Catálogo de Hojas Sueltas Legalizadas</h2>
+            <p class="mem-banner-desc">Control notarial por bloque de hojas membretadas, notaría, rango de folios y generación de carátulas PDF para sobres.</p>
+          </div>
+          <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn btn-linen" onclick="openCaratulaModal('__TODAS__')">
+              🏷️ Imprimir Todas las Carátulas
+            </button>
+            <button type="button" class="btn btn-gold" onclick="openMembretadaAddModal()">
+              ➕ Registrar Bloque
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Filter Chips (Membretadas) -->
+        <div class="filter-chips-bar" id="memFilterChipsBar" style="display:none;">
+          <span style="font-weight:600; color:var(--ink-secondary); font-family:var(--font-serif); font-style:italic;">Filtros activos:</span>
+          <div id="memChipsContainer" style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;"></div>
+          <button class="filter-action-btn" onclick="resetMembretadaFilters()" style="margin-left:auto;">Limpiar todo</button>
+        </div>
+
+        <!-- Cards View (Notarial Folio Packets) -->
+        <section class="mem-cards-grid" id="memCardsViewSection">
+          <!-- Injected via JS -->
+        </section>
+
+        <!-- Table View (Membretadas Ledger) -->
+        <section class="ledger-table-wrap" id="memTableViewSection" style="display:none;">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th onclick="handleMemSort('zipNumero')" style="width:68px;">
+                  ZIP <span class="mem-sort-indicator sort-indicator active" id="mem-sort-zipNumero">▲</span>
+                </th>
+                <th onclick="handleMemSort('empresa')">
+                  Empresa / RUC <span class="mem-sort-indicator sort-indicator" id="mem-sort-empresa">↕</span>
+                </th>
+                <th onclick="handleMemSort('libro')">
+                  Libro Legalizado <span class="mem-sort-indicator sort-indicator" id="mem-sort-libro">↕</span>
+                </th>
+                <th onclick="handleMemSort('cantidadHojas')" style="width:110px;">
+                  Hojas <span class="mem-sort-indicator sort-indicator" id="mem-sort-cantidadHojas">↕</span>
+                </th>
+                <th onclick="handleMemSort('notaria')">
+                  Notaría <span class="mem-sort-indicator sort-indicator" id="mem-sort-notaria">↕</span>
+                </th>
+                <th onclick="handleMemSort('fechaLegalizacion')">
+                  Legalización / Reg. <span class="mem-sort-indicator sort-indicator" id="mem-sort-fechaLegalizacion">↕</span>
+                </th>
+                <th onclick="handleMemSort('ubicacion')">
+                  Ubicación <span class="mem-sort-indicator sort-indicator" id="mem-sort-ubicacion">↕</span>
+                </th>
+                <th onclick="handleMemSort('estado')">
+                  Estado <span class="mem-sort-indicator sort-indicator" id="mem-sort-estado">↕</span>
+                </th>
+                <th class="no-sort" style="text-align:right; width:115px;">Gestión</th>
+              </tr>
+            </thead>
+            <tbody id="memTableBody">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Empty State (Membretadas) -->
+        <div class="empty-state" id="memEmptyState" style="display:none; background:var(--surface); border:1px dashed var(--rule-strong); border-radius:var(--radius-md); padding:3.5rem 2rem; text-align:center;">
+          <div style="font-size:2.5rem; color:var(--ink-tertiary);">📜</div>
+          <h3 style="font-family:var(--font-serif); font-size:1.25rem; font-weight:600; color:var(--ink-primary); margin-top:0.5rem;">No se encontraron bloques de hojas</h3>
+          <p style="font-family:var(--font-serif); font-style:italic; font-size:0.85rem; color:var(--ink-secondary); margin-top:0.25rem;">
+            Ningún bloque de hojas legalizadas coincide con los criterios seleccionados.
+          </p>
+          <button class="btn btn-gold" onclick="resetMembretadaFilters()" style="margin-top:1rem;">Restablecer Filtros</button>
+        </div>
       </div>
     </div>
   </main>
@@ -2352,8 +3173,8 @@
         <button class="modal-close" onclick="closeResetModal()">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-family:var(--font-serif); font-size:0.92rem; color:var(--ink-secondary); line-height:1.5;">
-          Esta acción restablecerá el inventario completo a los <strong>196 archivadores y 14 cajas de custodia oficiales</strong> (C1 a C15), revirtiendo cambios locales.
+        <p id="resetConfirmDesc" style="font-family:var(--font-serif); font-size:0.92rem; color:var(--ink-secondary); line-height:1.5;">
+          Esta acción restablecerá el inventario completo a los <strong>351 archivadores y 30 cajas de custodia oficiales</strong>, revirtiendo cambios locales.
         </p>
       </div>
       <div class="modal-footer">
@@ -2458,15 +3279,238 @@
     </div>
   </div>
 
+  <!-- MODAL: AGREGAR / EDITAR BLOQUE DE HOJAS LEGALIZADAS -->
+  <div class="modal-backdrop" id="membretadaModal" onclick="handleMemModalBackdropClick(event)">
+    <div class="modal-container" style="max-width: 660px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="memModalTitle">Nuevo Bloque de Hojas Legalizadas</h2>
+        <button class="modal-close" onclick="closeMembretadaModal()">&times;</button>
+      </div>
+      <form id="membretadaForm" onsubmit="handleMembretadaFormSubmit(event)">
+        <input type="hidden" id="memFormId" value="">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormEmpresa">Empresa <span style="color:var(--gold);">*</span></label>
+              <input type="text" id="memFormEmpresa" class="form-input" list="empresasList" required placeholder="Ej: Johana Dreyfus, Global Solutions...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormZipNumero">Número de ZIP / Lote <span style="color:var(--gold);">*</span></label>
+              <input type="text" id="memFormZipNumero" class="form-input" required placeholder="Ej: 1, 2, 7...">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormRazonSocial">Razón Social / Titular en Acta</label>
+              <input type="text" id="memFormRazonSocial" class="form-input" placeholder="Ej: DREYFUS MAURA JOHANNA">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormRuc">R.U.C.</label>
+              <input type="text" id="memFormRuc" class="form-input" placeholder="Ej: 20603493711" maxlength="15">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormLibro">Libro Legalizado <span style="color:var(--gold);">*</span></label>
+              <input type="text" id="memFormLibro" class="form-input" list="memLibrosDatalist" required placeholder="Ej: Registro de Compras">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormNumeroLibro">N.º de Libro / Serie</label>
+              <input type="text" id="memFormNumeroLibro" class="form-input" placeholder="Ej: Nº 01, Continuación...">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormCantidadHojas">Cantidad de Hojas Legalizadas <span style="color:var(--gold);">*</span></label>
+              <input type="number" id="memFormCantidadHojas" class="form-input" min="1" required placeholder="Ej: 200" oninput="onMemCantidadChange()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormHojasDisponibles">Hojas Disponibles</label>
+              <input type="number" id="memFormHojasDisponibles" class="form-input" min="0" placeholder="Ej: 200">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormFolioInicio">Folio Inicial / Final</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+                <input type="text" id="memFormFolioInicio" class="form-input" placeholder="001">
+                <input type="text" id="memFormFolioFin" class="form-input" placeholder="200" oninput="this.dataset.manual='1'">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormTipoFolios">Tipo de Folios</label>
+              <select id="memFormTipoFolios" class="form-select">
+                <option value="Simples">Simples</option>
+                <option value="Dobles">Dobles</option>
+                <option value="Continuos">Continuos</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormNotaria">Notaría (Nombre del Notario) <span style="color:var(--gold);">*</span></label>
+              <input type="text" id="memFormNotaria" class="form-input" list="memNotariasDatalist" required placeholder="Ej: Manuel Gálvez Succar">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormRegistroNotarial">N.º Registro Cronológico</label>
+              <input type="text" id="memFormRegistroNotarial" class="form-input" placeholder="Ej: 002030-2023">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormFechaLegalizacion">Fecha de Legalización</label>
+              <input type="text" id="memFormFechaLegalizacion" class="form-input" placeholder="DD/MM/AAAA">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="memFormAnioLibro">Año de Referencia</label>
+              <input type="text" id="memFormAnioLibro" class="form-input" placeholder="Ej: 2023">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="memFormUbicacion">Ubicación Física <span style="color:var(--gold);">*</span></label>
+              <input type="text" id="memFormUbicacion" class="form-input" list="memUbicacionesDatalist" required placeholder="Ej: Estante Izquierdo">
+            </div>
+            <div class="form-row" style="gap:0.65rem;">
+              <div class="form-group">
+                <label class="form-label" for="memFormEstado">Estado</label>
+                <select id="memFormEstado" class="form-select">
+                  <option value="Disponible">Disponible</option>
+                  <option value="En uso">En uso</option>
+                  <option value="Agotado">Agotado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="memFormPaquetes">Paquetes / Carátulas</label>
+                <input type="number" id="memFormPaquetes" class="form-input" min="1" max="20" value="1" title="Cantidad de paquetes físicos (ej. 2 para dividir 300 folios en 2 sobres)">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="memFormNotas">Observaciones / Post-it Original</label>
+            <textarea id="memFormNotas" class="form-textarea" placeholder="Notas del sobre, sello de caja notarial, observaciones..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-linen" onclick="closeMembretadaModal()">Cancelar</button>
+          <button type="submit" class="btn btn-gold" id="memModalSubmitBtn">Guardar Bloque</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GENERADOR DE CARÁTULA PDF PARA HOJAS LEGALIZADAS (REEMPLAZO DE POST-IT) -->
+  <div class="modal-backdrop" id="caratulaModal" onclick="handleCaratulaBackdropClick(event)">
+    <div class="modal-container" style="max-width: 980px; width: 95%;">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span style="font-size:1.3rem;">📜</span>
+          <div>
+            <h2 class="modal-title">Carátula PDF para Sobres de Hojas Legalizadas</h2>
+            <div style="font-size:0.75rem; color:var(--ink-secondary);">Rótulo imprimible para reemplazar los post-its, con código ZIP discreto en esquina superior</div>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeCaratulaModal()">&times;</button>
+      </div>
+
+      <div class="modal-body" style="padding:1.25rem 1.5rem;">
+        <div class="label-config-grid">
+          <div class="label-controls-panel">
+            <div class="label-control-group">
+              <label class="label-control-label" for="caratulaSelect">Bloque de Hojas</label>
+              <select id="caratulaSelect" class="form-select" onchange="onCaratulaConfigChange()"></select>
+            </div>
+
+            <div class="label-control-group">
+              <label class="label-control-label" for="caratulaSizeSelect">Formato / Tamaño de Impresión</label>
+              <select id="caratulaSizeSelect" class="form-select" onchange="onCaratulaConfigChange()">
+                <option value="a5" selected>Media Hoja A5 (148 x 210 mm) • Ideal Sobre Manila</option>
+                <option value="postit">Rótulo Compacto 10 x 15 cm (4 x 6") • Reemplazo Post-it</option>
+                <option value="a4">Hoja Completa A4 (210 x 297 mm) • Carátula Folio</option>
+              </select>
+            </div>
+
+            <div class="label-control-group" style="margin-top:0.25rem;">
+              <span class="label-control-label">Contenido de la Carátula</span>
+              <div style="display:flex; flex-direction:column; gap:0.45rem; margin-top:0.25rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--ink-primary); cursor:pointer;">
+                  <input type="checkbox" id="caratulaOptHeader" checked onchange="onCaratulaConfigChange()" style="accent-color:var(--gold);">
+                  Membrete oficial Avante Consultores
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--ink-primary); cursor:pointer;">
+                  <input type="checkbox" id="caratulaOptNotarial" checked onchange="onCaratulaConfigChange()" style="accent-color:var(--gold);">
+                  Datos notariales (RUC, fecha, registro cronológico)
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--ink-primary); cursor:pointer;">
+                  <input type="checkbox" id="caratulaOptNotas" checked onchange="onCaratulaConfigChange()" style="accent-color:var(--gold);">
+                  Incluir notas / observaciones del bloque
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--ink-primary); cursor:pointer;">
+                  <input type="checkbox" id="caratulaOptControl" checked onchange="onCaratulaConfigChange()" style="accent-color:var(--gold);">
+                  Recuadro de control de uso de folios y firma
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--ink-primary); cursor:pointer;">
+                  <input type="checkbox" id="caratulaOptBorder" checked onchange="onCaratulaConfigChange()" style="accent-color:var(--gold);">
+                  Guías de recorte punteadas alrededor
+                </label>
+              </div>
+            </div>
+
+            <div style="margin-top:auto; padding-top:1rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <button type="button" class="btn btn-gold" onclick="executePrintCaratula()" style="width:100%; justify-content:center; padding:0.75rem 1rem; font-size:0.9rem; font-weight:700;">
+                🖨️ Imprimir / Guardar Carátula PDF
+              </button>
+              <button type="button" class="btn btn-linen" onclick="closeCaratulaModal()" style="width:100%; justify-content:center;">
+                Cerrar Ventana
+              </button>
+            </div>
+          </div>
+
+          <div class="label-preview-panel">
+            <div id="caratulaPreviewInner" style="width:100%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Dedicated Hidden Print Area for window.print() -->
   <div id="printableLabelArea" style="display:none;"></div>
 
   <datalist id="cajasDatalist"></datalist>
+  <datalist id="memLibrosDatalist">
+    <option value="Diario Formato Simplificado"></option>
+    <option value="Registro de Compras"></option>
+    <option value="Registro de Ventas"></option>
+    <option value="Libro Mayor"></option>
+    <option value="Libro de Inventarios y Balances"></option>
+    <option value="Libro Caja y Bancos"></option>
+  </datalist>
+  <datalist id="memNotariasDatalist">
+    <option value="Manuel Gálvez Succar"></option>
+    <option value="Dr. Manuel Noya de la Piedra"></option>
+  </datalist>
+  <datalist id="memUbicacionesDatalist">
+    <option value="Estante Izquierdo"></option>
+    <option value="Estante Derecho"></option>
+    <option value="Encima"></option>
+    <option value="Almacén"></option>
+    <option value="Gaveta / Escritorio"></option>
+  </datalist>
   <div class="toast-container" id="toastContainer"></div>
 
   <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
     const STORAGE_KEY = 'ARCHIVADORES_INVENTORY_DATA_V3';
+    const STORAGE_MEMBRETADAS_KEY = 'ARCHIVADORES_MEMBRETADA_DATA_V1';
     const THEME_KEY = 'ARCHIVADORES_THEME';
 
     const INITIAL_DATA = [
@@ -7480,6 +8524,7 @@
     };
 
     // Application State
+    let activeModule = 'archivadores'; // 'archivadores' | 'membretadas'
     let inventoryData = [];
     let currentFilteredData = [];
     let currentView = 'table'; // 'table' | 'cards' | 'boxes'
@@ -7487,6 +8532,166 @@
     let deleteTargetId = null;
     let selectedIds = new Set();
     let bulkMoveTargetIds = [];
+
+    // Membretadas / Hojas Legalizadas Initial Dataset (Carpeta MEMBRETADA: 1.zip - 6.zip)
+    const INITIAL_MEMBRETADA_DATA = [
+      {
+        id: 1,
+        zipNumero: '1',
+        zipArchivo: '1.zip',
+        empresa: 'Global Solutions in Human Management S.A.C.',
+        razonSocial: 'GLOBAL SOLUTIONS IN HUMAN MANAGEMENT S.A.C. - GSHM S.A.C.',
+        ruc: '20603493711',
+        libro: 'Diario Formato Simplificado',
+        numeroLibro: 'Nº 01',
+        cantidadHojas: 200,
+        hojasDisponibles: 200,
+        folioInicio: '001',
+        folioFin: '200',
+        tipoFolios: 'Simples',
+        notaria: 'Manuel Gálvez Succar',
+        fechaLegalizacion: '19/05/2023',
+        anioLibro: '2023',
+        registroNotarial: '002030-2023',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        notas: 'Post-it original: LIBRO DE DIARIO SIMPLIFICADO 2023 • FOLIO # 01 AL FOLIO # 200 • GLOBAL S.'
+      },
+      {
+        id: 2,
+        zipNumero: '2',
+        zipArchivo: '2.zip',
+        empresa: 'Johana Dreyfus',
+        razonSocial: 'DREYFUS MAURA JOHANNA',
+        ruc: '10465241140',
+        libro: 'Registro de Compras',
+        numeroLibro: 'Continuación',
+        cantidadHojas: 200,
+        hojasDisponibles: 200,
+        folioInicio: '001',
+        folioFin: '200',
+        tipoFolios: 'Simples',
+        notaria: 'Dr. Manuel Noya de la Piedra',
+        fechaLegalizacion: '15/01/2018',
+        anioLibro: '2018',
+        registroNotarial: '233776-18',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        notas: 'Hojas legalizadas Registro de Compras (Continuación). Sello Notaría Caja 1.'
+      },
+      {
+        id: 3,
+        zipNumero: '3',
+        zipArchivo: '3.zip',
+        empresa: 'Johana Dreyfus',
+        razonSocial: 'DREYFUS MAURA JOHANNA',
+        ruc: '10465241140',
+        libro: 'Registro de Ventas',
+        numeroLibro: 'Continuación',
+        cantidadHojas: 100,
+        hojasDisponibles: 100,
+        folioInicio: '001',
+        folioFin: '100',
+        tipoFolios: 'Simples',
+        notaria: 'Dr. Manuel Noya de la Piedra',
+        fechaLegalizacion: '15/01/2018',
+        anioLibro: '2018',
+        registroNotarial: '233777-18',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        notas: 'Post-it original: HOJAS LEGALIZADAS • FOLIO 001 AL FOLIO 100 • REGISTRO DE VENTAS • JOHANNA DREYFUS. Sello Notaría Caja 1.'
+      },
+      {
+        id: 4,
+        zipNumero: '4',
+        zipArchivo: '4.zip',
+        empresa: 'Global Solutions in Human Management S.A.C.',
+        razonSocial: 'GLOBAL SOLUTIONS IN HUMAN MANAGEMENT S.A.C. - GSHM S.A.C.',
+        ruc: '20603493711',
+        libro: 'Registro de Ventas',
+        numeroLibro: 'Nº 01',
+        cantidadHojas: 150,
+        hojasDisponibles: 150,
+        folioInicio: '001',
+        folioFin: '150',
+        tipoFolios: 'Simples',
+        notaria: 'Manuel Gálvez Succar',
+        fechaLegalizacion: '19/05/2023',
+        anioLibro: '2023',
+        registroNotarial: '002029-2023',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        notas: 'Post-it original: HOJAS LEGALIZADAS • FOLIO 001 AL FOLIO 150 • REGISTROS DE VENTAS • GLOBAL SOLUTIONS.'
+      },
+      {
+        id: 5,
+        zipNumero: '5',
+        zipArchivo: '5.zip',
+        empresa: 'Global Solutions in Human Management S.A.C.',
+        razonSocial: 'GLOBAL SOLUTIONS IN HUMAN MANAGEMENT S.A.C. - GSHM S.A.C.',
+        ruc: '20603493711',
+        libro: 'Registro de Compras',
+        numeroLibro: 'Nº 01',
+        cantidadHojas: 150,
+        hojasDisponibles: 150,
+        folioInicio: '001',
+        folioFin: '150',
+        tipoFolios: 'Simples',
+        notaria: 'Manuel Gálvez Succar',
+        fechaLegalizacion: '19/05/2023',
+        anioLibro: '2023',
+        registroNotarial: '002028-2023',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        notas: 'Sobre #2. Acta notarial: 150 folios simples (post-it físico indicaba Folio 001-149; confirmado 150).'
+      },
+      {
+        id: 6,
+        zipNumero: '6',
+        zipArchivo: '6.zip',
+        empresa: 'Johana Dreyfus',
+        razonSocial: 'DREYFUS MAURA JOHANNA',
+        ruc: '10465241140',
+        libro: 'Diario Formato Simplificado',
+        numeroLibro: 'Continuación',
+        cantidadHojas: 300,
+        hojasDisponibles: 300,
+        folioInicio: '001',
+        folioFin: '300',
+        tipoFolios: 'Simples',
+        notaria: 'Dr. Manuel Noya de la Piedra',
+        fechaLegalizacion: '20/12/2022',
+        anioLibro: '2022',
+        registroNotarial: '271725-22',
+        ubicacion: 'Estante Izquierdo',
+        estado: 'Disponible',
+        paquetes: 2,
+        notas: 'Dividido en 2 paquetes de 150 folios (Paq. 1/2: 001–150 · Paq. 2/2: 151–300). Post-it original: DIARIO FORMATO SIMPLIFICADO 2022 • JOHANNA DREYFUS. Sello Notaría Caja 7 (F: 0059198).'
+      }
+    ];
+
+    const LIBRO_MEM_COLORS = {
+      'Diario Formato Simplificado': '#2B5278',
+      'Registro de Compras': '#A65324',
+      'Registro de Ventas': '#315B3E',
+      'Libro Mayor': '#7E4783',
+      'Libro de Inventarios y Balances': '#1B7885',
+      'Libro Caja y Bancos': '#B38622'
+    };
+
+    let membretadaData = [];
+    let currentFilteredMembretadas = [];
+    let currentMemView = 'cards'; // 'cards' | 'table'
+    let currentMemSort = { column: 'zipNumero', direction: 'asc' };
+    const memFilters = {
+      search: '',
+      ubicacion: '',
+      notaria: '',
+      anio: '',
+      estado: '',
+      empresas: new Set(),
+      libros: new Set()
+    };
 
     // Filters State
     const filters = {
@@ -7560,7 +8765,7 @@
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 14 14"/>
         </svg>
-        <span style="line-height:1.4;">${message}</span>
+        <span style="line-height:1.4;">${escapeHtml(message)}</span>
       `;
 
       let isDismissed = false;
@@ -7588,8 +8793,11 @@
     }
 
     const FIREBASE_DB_URL = 'https://inventario-abd41-default-rtdb.firebaseio.com/archivadores.json';
+    const FIREBASE_MEMBRETADAS_URL = 'https://inventario-abd41-default-rtdb.firebaseio.com/membretadas.json';
     let isSyncingToCloud = false;
     let pendingCloudSync = false;
+    let isSyncingMembretadasToCloud = false;
+    let pendingMembretadasCloudSync = false;
 
     // --- Persistence & Cloud Realtime Sync ---
     function loadData() {
@@ -7675,23 +8883,30 @@
     function init() {
       initTheme();
       loadData();
+      loadMembretadasData();
       populateFilterOptions();
+      populateMembretadaFilterOptions();
       populateEmpresasDatalist();
       populateCajasDatalists();
       applyFilters();
+      applyMembretadaFilters();
+      updateModuleHeaderCounters();
 
       // Consultar la base de datos en la nube al abrir la página
       fetchFromFirebase(true);
+      fetchMembretadasFromFirebase(true);
 
       // Auto-sincronizar cuando el usuario regresa a la pestaña (focus)
       window.addEventListener('focus', () => {
         fetchFromFirebase(true);
+        fetchMembretadasFromFirebase(true);
       });
 
       // Polling silencioso cada 15 segundos para reflejar cambios en tiempo real
       setInterval(() => {
         if (!document.hidden) {
           fetchFromFirebase(true);
+          fetchMembretadasFromFirebase(true);
         }
       }, 15000);
     }
@@ -7804,8 +9019,11 @@
     function populateEmpresasDatalist() {
       const datalist = document.getElementById('empresasList');
       datalist.innerHTML = '';
-      const uniqueEmpresas = Array.from(new Set(inventoryData.map(i => i.empresa))).sort();
-      uniqueEmpresas.forEach(emp => {
+      const combined = new Set([
+        ...inventoryData.map(i => i.empresa),
+        ...membretadaData.map(m => m.empresa)
+      ].filter(Boolean));
+      Array.from(combined).sort().forEach(emp => {
         const option = document.createElement('option');
         option.value = emp;
         datalist.appendChild(option);
@@ -8033,7 +9251,10 @@
     function renderStats() {
       document.getElementById('statTotalCount').textContent = inventoryData.length;
       document.getElementById('statFilteredCount').textContent = `${currentFilteredData.length} de ${inventoryData.length}`;
-      document.getElementById('sidebarTotalBadge').textContent = `${inventoryData.length} volúmenes`;
+      if (activeModule === 'archivadores') {
+        document.getElementById('sidebarTotalBadge').textContent = `${inventoryData.length} volúmenes`;
+      }
+      updateModuleHeaderCounters();
 
       const uniqueCompanies = new Set(inventoryData.map(i => i.empresa)).size;
       document.getElementById('statCompaniesCount').textContent = uniqueCompanies;
@@ -8924,6 +10145,12 @@
 
     // --- Reset Initial Data ---
     function promptResetInitialData() {
+      const descEl = document.getElementById('resetConfirmDesc');
+      if (activeModule === 'membretadas') {
+        descEl.innerHTML = 'Esta acción restablecerá el catálogo de hojas legalizadas a los <strong>6 bloques oficiales de MEMBRETADA</strong> (1,100 folios), revirtiendo cambios locales.';
+      } else {
+        descEl.innerHTML = 'Esta acción restablecerá el inventario completo a los <strong>351 archivadores y 30 cajas de custodia oficiales</strong>, revirtiendo cambios locales.';
+      }
       document.getElementById('resetConfirmModal').classList.add('active');
     }
 
@@ -8932,19 +10159,32 @@
     }
 
     function confirmResetInitialData() {
+      if (activeModule === 'membretadas') {
+        membretadaData = JSON.parse(JSON.stringify(INITIAL_MEMBRETADA_DATA));
+        saveMembretadasData();
+        populateMembretadaFilterOptions();
+        populateEmpresasDatalist();
+        applyMembretadaFilters();
+        closeResetModal();
+        showToast('Catálogo oficial de Hojas Legalizadas restaurado (6 bloques, 1,100 folios)', 'success');
+        return;
+      }
       inventoryData = JSON.parse(JSON.stringify(INITIAL_DATA));
       selectedIds.clear();
       saveData();
       populateFilterOptions();
       populateEmpresasDatalist();
       applyFilters();
-      renderBoxesGrid();
       closeResetModal();
-      showToast('Dataset oficial restaurado (119 archivadores, 5 cajas)', 'success');
+      showToast('Dataset oficial restaurado (351 archivadores, 30 cajas)', 'success');
     }
 
     // --- Export to CSV (UTF-8 BOM) ---
     function exportToCSV() {
+      if (activeModule === 'membretadas') {
+        exportMembretadasToCSV();
+        return;
+      }
       const dataToExport = currentFilteredData.length > 0 ? currentFilteredData : inventoryData;
       const headers = ['Folio', 'Empresa', 'Descripcion', 'Tipo', 'Periodo_Mes', 'Año', 'Entidad_Bancaria', 'Parte', 'Ubicacion', 'Caja_Almacen', 'Anotaciones'];
 
@@ -9465,6 +10705,1333 @@
       }, 150);
     }
 
+    // ==========================================================================
+    // MÓDULO HOJAS LEGALIZADAS (MEMBRETADAS) & CARÁTULAS PDF
+    // ==========================================================================
+    function updateModuleHeaderCounters() {
+      const archCountEl = document.getElementById('modCountArchivadores');
+      const memCountEl = document.getElementById('modCountMembretadas');
+      const summaryEl = document.getElementById('moduleQuickSummary');
+      if (archCountEl) archCountEl.textContent = inventoryData.length;
+      if (memCountEl) memCountEl.textContent = membretadaData.length;
+      if (summaryEl) {
+        if (activeModule === 'membretadas') {
+          const totalHojas = membretadaData.reduce((acc, m) => acc + (Number(m.cantidadHojas) || 0), 0);
+          summaryEl.textContent = `${membretadaData.length} bloques · ${totalHojas.toLocaleString('es-PE')} folios notariales`;
+        } else {
+          summaryEl.textContent = `${inventoryData.length} archivadores en archivo activo y almacén`;
+        }
+      }
+    }
+
+    function switchModule(moduleName) {
+      activeModule = moduleName === 'membretadas' ? 'membretadas' : 'archivadores';
+      const isMem = activeModule === 'membretadas';
+
+      document.getElementById('btnModuleArchivadores').classList.toggle('active', !isMem);
+      document.getElementById('btnModuleMembretadas').classList.toggle('active', isMem);
+
+      document.getElementById('sidebarFiltersArchivadores').style.display = isMem ? 'none' : 'flex';
+      document.getElementById('sidebarFiltersMembretadas').style.display = isMem ? 'flex' : 'none';
+
+      document.getElementById('archivadoresModuleSection').style.display = isMem ? 'none' : 'flex';
+      document.getElementById('membretadasModuleSection').style.display = isMem ? 'flex' : 'none';
+
+      document.getElementById('archivadoresViewSwitcher').style.display = isMem ? 'none' : 'flex';
+      document.getElementById('membretadasViewSwitcher').style.display = isMem ? 'flex' : 'none';
+
+      document.getElementById('btnArchAdd').style.display = isMem ? 'none' : 'inline-flex';
+      document.getElementById('btnMemAdd').style.display = isMem ? 'inline-flex' : 'none';
+      document.getElementById('btnMemPrintAll').style.display = isMem ? 'inline-flex' : 'none';
+
+      const titleEl = document.getElementById('mastheadTitle');
+      const subtitleEl = document.getElementById('mastheadSubtitle');
+      const sidebarMetaEl = document.getElementById('sidebarMetaLabel');
+
+      if (isMem) {
+        titleEl.textContent = 'Hojas Legalizadas & Membretadas';
+        subtitleEl.textContent = 'Control notarial de folios sueltos por empresa, notaría y carátulas de sobre';
+        sidebarMetaEl.textContent = 'Hojas Sueltas Legalizadas';
+        document.getElementById('floatingBulkBar').classList.remove('active');
+        applyMembretadaFilters();
+      } else {
+        titleEl.textContent = 'Registro & Custodia Documental';
+        subtitleEl.textContent = 'Custodia y auditoría de comprobantes contables, tributarios y bancarios';
+        sidebarMetaEl.textContent = 'Control de Archivo Físico';
+        applyFilters();
+      }
+      updateModuleHeaderCounters();
+    }
+
+    function loadMembretadasData() {
+      try {
+        const stored = localStorage.getItem(STORAGE_MEMBRETADAS_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            membretadaData = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Error reading membretadas from localStorage, using initial dataset:', e);
+      }
+      membretadaData = JSON.parse(JSON.stringify(INITIAL_MEMBRETADA_DATA));
+      try {
+        localStorage.setItem(STORAGE_MEMBRETADAS_KEY, JSON.stringify(membretadaData));
+      } catch (e) {}
+    }
+
+    function saveMembretadasData() {
+      try {
+        localStorage.setItem(STORAGE_MEMBRETADAS_KEY, JSON.stringify(membretadaData));
+      } catch (e) {
+        console.error('Error saving membretadas to localStorage:', e);
+      }
+      syncMembretadasToFirebase();
+    }
+
+    async function syncMembretadasToFirebase() {
+      if (isSyncingMembretadasToCloud) {
+        pendingMembretadasCloudSync = true;
+        return;
+      }
+      isSyncingMembretadasToCloud = true;
+      try {
+        await fetch(FIREBASE_MEMBRETADAS_URL, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(membretadaData)
+        });
+      } catch (err) {
+        console.warn('Error syncing membretadas to Firebase:', err);
+      } finally {
+        isSyncingMembretadasToCloud = false;
+        if (pendingMembretadasCloudSync) {
+          pendingMembretadasCloudSync = false;
+          syncMembretadasToFirebase();
+        }
+      }
+    }
+
+    async function fetchMembretadasFromFirebase(silent = false) {
+      try {
+        const response = await fetch(FIREBASE_MEMBRETADAS_URL);
+        if (!response.ok) return;
+        const remoteData = await response.json();
+        if (remoteData === null || (Array.isArray(remoteData) && remoteData.length === 0)) {
+          if (membretadaData.length > 0) {
+            syncMembretadasToFirebase();
+          }
+          return;
+        }
+        if (Array.isArray(remoteData) && remoteData.length > 0) {
+          const remoteStr = JSON.stringify(remoteData);
+          const localStr = JSON.stringify(membretadaData);
+          if (remoteStr !== localStr) {
+            membretadaData = remoteData;
+            try {
+              localStorage.setItem(STORAGE_MEMBRETADAS_KEY, remoteStr);
+            } catch (e) {}
+            populateMembretadaFilterOptions();
+            populateEmpresasDatalist();
+            applyMembretadaFilters();
+            updateModuleHeaderCounters();
+            if (!silent) {
+              showToast('Hojas legalizadas sincronizadas con la nube', 'success');
+            }
+          }
+        }
+      } catch (err) {
+        console.warn('Error fetching membretadas cloud data:', err);
+      }
+    }
+
+    function populateMembretadaFilterOptions() {
+      const ubiSelect = document.getElementById('memFilterUbicacion');
+      const currentUbi = ubiSelect.value;
+      ubiSelect.innerHTML = '<option value="">Todas las Ubicaciones</option>';
+      const uniqueUbis = Array.from(new Set(membretadaData.map(m => m.ubicacion).filter(Boolean))).sort();
+      uniqueUbis.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u;
+        opt.textContent = u;
+        if (u === currentUbi) opt.selected = true;
+        ubiSelect.appendChild(opt);
+      });
+
+      const notariaSelect = document.getElementById('memFilterNotaria');
+      const currentNotaria = notariaSelect.value;
+      notariaSelect.innerHTML = '<option value="">Todas las Notarías</option>';
+      const uniqueNotarias = Array.from(new Set(membretadaData.map(m => m.notaria).filter(Boolean))).sort();
+      uniqueNotarias.forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        opt.textContent = n;
+        if (n === currentNotaria) opt.selected = true;
+        notariaSelect.appendChild(opt);
+      });
+
+      const libroList = document.getElementById('memLibroCheckboxList');
+      libroList.innerHTML = '';
+      const libroCounts = {};
+      membretadaData.forEach(m => {
+        if (m.libro) libroCounts[m.libro] = (libroCounts[m.libro] || 0) + 1;
+      });
+      Object.keys(libroCounts).sort().forEach(libro => {
+        const color = LIBRO_MEM_COLORS[libro] || 'var(--gold)';
+        const item = document.createElement('div');
+        item.className = 'checkbox-item';
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = libro;
+        cb.checked = memFilters.libros.has(libro);
+        cb.onchange = () => handleMemLibroCheckboxChange(cb);
+        const pip = document.createElement('span');
+        pip.className = 'color-pip';
+        pip.style.background = color;
+        const textSpan = document.createElement('span');
+        textSpan.title = libro;
+        textSpan.textContent = libro;
+        label.appendChild(cb);
+        label.appendChild(pip);
+        label.appendChild(textSpan);
+        const countSpan = document.createElement('span');
+        countSpan.className = 'badge-count-dark';
+        countSpan.textContent = libroCounts[libro];
+        item.appendChild(label);
+        item.appendChild(countSpan);
+        libroList.appendChild(item);
+      });
+
+      const empList = document.getElementById('memEmpresaCheckboxList');
+      empList.innerHTML = '';
+      const empCounts = {};
+      membretadaData.forEach(m => {
+        if (m.empresa) empCounts[m.empresa] = (empCounts[m.empresa] || 0) + 1;
+      });
+      Object.keys(empCounts).sort((a, b) => empCounts[b] - empCounts[a]).forEach(emp => {
+        const color = getCompanyColor(emp);
+        const item = document.createElement('div');
+        item.className = 'checkbox-item';
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = emp;
+        cb.checked = memFilters.empresas.has(emp);
+        cb.onchange = () => handleMemEmpresaCheckboxChange(cb);
+        const pip = document.createElement('span');
+        pip.className = 'color-pip';
+        pip.style.background = color;
+        const textSpan = document.createElement('span');
+        textSpan.title = emp;
+        textSpan.textContent = emp;
+        label.appendChild(cb);
+        label.appendChild(pip);
+        label.appendChild(textSpan);
+        const countSpan = document.createElement('span');
+        countSpan.className = 'badge-count-dark';
+        countSpan.textContent = empCounts[emp];
+        item.appendChild(label);
+        item.appendChild(countSpan);
+        empList.appendChild(item);
+      });
+
+      const anioSelect = document.getElementById('memFilterAnio');
+      const currentAnio = anioSelect.value;
+      anioSelect.innerHTML = '<option value="">Todos los Años</option>';
+      const uniqueAnios = Array.from(new Set(membretadaData.map(m => String(m.anioLibro || '')).filter(Boolean))).sort().reverse();
+      uniqueAnios.forEach(yr => {
+        const opt = document.createElement('option');
+        opt.value = yr;
+        opt.textContent = yr;
+        if (yr === currentAnio) opt.selected = true;
+        anioSelect.appendChild(opt);
+      });
+
+      const notariaDatalist = document.getElementById('memNotariasDatalist');
+      if (notariaDatalist) {
+        notariaDatalist.innerHTML = '';
+        uniqueNotarias.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          notariaDatalist.appendChild(opt);
+        });
+      }
+    }
+
+    function handleMemSearchInput() {
+      const val = document.getElementById('memSearchInput').value.trim();
+      memFilters.search = val.toLowerCase();
+      document.getElementById('memSearchClearBtn').style.display = val ? 'block' : 'none';
+      applyMembretadaFilters();
+    }
+
+    function clearMemSearch() {
+      document.getElementById('memSearchInput').value = '';
+      document.getElementById('memSearchClearBtn').style.display = 'none';
+      memFilters.search = '';
+      applyMembretadaFilters();
+    }
+
+    function handleMemEmpresaCheckboxChange(cb) {
+      if (cb.checked) memFilters.empresas.add(cb.value);
+      else memFilters.empresas.delete(cb.value);
+      applyMembretadaFilters();
+    }
+
+    function handleMemLibroCheckboxChange(cb) {
+      if (cb.checked) memFilters.libros.add(cb.value);
+      else memFilters.libros.delete(cb.value);
+      applyMembretadaFilters();
+    }
+
+    function toggleAllMemEmpresas(select) {
+      memFilters.empresas.clear();
+      document.querySelectorAll('#memEmpresaCheckboxList input[type="checkbox"]').forEach(cb => {
+        cb.checked = select;
+        if (select) memFilters.empresas.add(cb.value);
+      });
+      applyMembretadaFilters();
+    }
+
+    function toggleAllMemLibros(select) {
+      memFilters.libros.clear();
+      document.querySelectorAll('#memLibroCheckboxList input[type="checkbox"]').forEach(cb => {
+        cb.checked = select;
+        if (select) memFilters.libros.add(cb.value);
+      });
+      applyMembretadaFilters();
+    }
+
+    function resetMembretadaFilters() {
+      memFilters.search = '';
+      memFilters.ubicacion = '';
+      memFilters.notaria = '';
+      memFilters.anio = '';
+      memFilters.estado = '';
+      memFilters.empresas.clear();
+      memFilters.libros.clear();
+
+      document.getElementById('memSearchInput').value = '';
+      document.getElementById('memSearchClearBtn').style.display = 'none';
+      document.getElementById('memFilterUbicacion').value = '';
+      document.getElementById('memFilterNotaria').value = '';
+      document.getElementById('memFilterAnio').value = '';
+      document.getElementById('memFilterEstado').value = '';
+
+      document.querySelectorAll('#memEmpresaCheckboxList input[type="checkbox"]').forEach(cb => cb.checked = false);
+      document.querySelectorAll('#memLibroCheckboxList input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+      applyMembretadaFilters();
+      showToast('Filtros de hojas legalizadas restablecidos');
+    }
+
+    function applyMembretadaFilters() {
+      memFilters.ubicacion = document.getElementById('memFilterUbicacion').value;
+      memFilters.notaria = document.getElementById('memFilterNotaria').value;
+      memFilters.anio = document.getElementById('memFilterAnio').value;
+      memFilters.estado = document.getElementById('memFilterEstado').value;
+
+      currentFilteredMembretadas = membretadaData.filter(item => {
+        if (memFilters.search) {
+          const term = memFilters.search;
+          const haystack = `${item.zipNumero} ${item.zipArchivo} ${item.empresa} ${item.razonSocial} ${item.ruc} ${item.libro} ${item.numeroLibro} ${item.notaria} ${item.registroNotarial} ${item.fechaLegalizacion} ${item.ubicacion} ${item.estado} ${item.notas}`.toLowerCase();
+          if (!haystack.includes(term)) return false;
+        }
+        if (memFilters.ubicacion && item.ubicacion !== memFilters.ubicacion) return false;
+        if (memFilters.notaria && item.notaria !== memFilters.notaria) return false;
+        if (memFilters.anio && String(item.anioLibro || '') !== memFilters.anio) return false;
+        if (memFilters.estado && item.estado !== memFilters.estado) return false;
+        if (memFilters.empresas.size > 0 && !memFilters.empresas.has(item.empresa)) return false;
+        if (memFilters.libros.size > 0 && !memFilters.libros.has(item.libro)) return false;
+        return true;
+      });
+
+      sortMembretadas();
+      renderMembretadaStats();
+      renderMembretadaChips();
+      renderMembretadasData();
+      updateModuleHeaderCounters();
+    }
+
+    function handleMemSort(column) {
+      if (currentMemSort.column === column) {
+        currentMemSort.direction = currentMemSort.direction === 'asc' ? 'desc' : 'asc';
+      } else {
+        currentMemSort.column = column;
+        currentMemSort.direction = 'asc';
+      }
+      sortMembretadas();
+      renderMembretadasData();
+      updateMemSortIndicators();
+    }
+
+    function sortMembretadas() {
+      const { column, direction } = currentMemSort;
+      currentFilteredMembretadas.sort((a, b) => {
+        if (column === 'cantidadHojas') {
+          const numA = Number(a.cantidadHojas) || 0;
+          const numB = Number(b.cantidadHojas) || 0;
+          return direction === 'asc' ? numA - numB : numB - numA;
+        }
+        if (column === 'zipNumero') {
+          const cmp = String(a.zipNumero || a.id).localeCompare(String(b.zipNumero || b.id), undefined, { numeric: true, sensitivity: 'base' });
+          return direction === 'asc' ? cmp : -cmp;
+        }
+        const valA = String(a[column] || '').toLowerCase();
+        const valB = String(b[column] || '').toLowerCase();
+        if (valA < valB) return direction === 'asc' ? -1 : 1;
+        if (valA > valB) return direction === 'asc' ? 1 : -1;
+        return 0;
+      });
+    }
+
+    function updateMemSortIndicators() {
+      document.querySelectorAll('.mem-sort-indicator').forEach(ind => {
+        ind.textContent = '↕';
+        ind.classList.remove('active');
+      });
+      const currentInd = document.getElementById(`mem-sort-${currentMemSort.column}`);
+      if (currentInd) {
+        currentInd.textContent = currentMemSort.direction === 'asc' ? '▲' : '▼';
+        currentInd.classList.add('active');
+      }
+    }
+
+    function renderMembretadaStats() {
+      const totalSheets = membretadaData.reduce((sum, item) => sum + (Number(item.cantidadHojas) || 0), 0);
+      const uniqueCompanies = new Set(membretadaData.map(i => i.empresa).filter(Boolean)).size;
+      const uniqueNotaries = new Set(membretadaData.map(i => i.notaria).filter(Boolean)).size;
+
+      document.getElementById('memStatBlocksCount').textContent = membretadaData.length;
+      document.getElementById('memStatTotalSheets').textContent = totalSheets.toLocaleString('es-PE');
+      document.getElementById('memStatFilteredCount').textContent = `${currentFilteredMembretadas.length} de ${membretadaData.length}`;
+      document.getElementById('memStatCompaniesCount').textContent = uniqueCompanies;
+      document.getElementById('memStatNotariesCount').textContent = uniqueNotaries;
+
+      if (activeModule === 'membretadas') {
+        document.getElementById('sidebarTotalBadge').textContent = `${membretadaData.length} bloques`;
+      }
+
+      let activeCount = 0;
+      if (memFilters.search) activeCount++;
+      if (memFilters.ubicacion) activeCount++;
+      if (memFilters.notaria) activeCount++;
+      if (memFilters.anio) activeCount++;
+      if (memFilters.estado) activeCount++;
+      activeCount += memFilters.empresas.size;
+      activeCount += memFilters.libros.size;
+      document.getElementById('memActiveFiltersCount').textContent = activeCount;
+    }
+
+    function renderMembretadaChips() {
+      const container = document.getElementById('memChipsContainer');
+      const bar = document.getElementById('memFilterChipsBar');
+      container.innerHTML = '';
+      let hasFilters = false;
+
+      const pushChip = (text, onRemove) => {
+        hasFilters = true;
+        const chip = document.createElement('div');
+        chip.className = 'filter-chip';
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = text;
+        const closeSpan = document.createElement('span');
+        closeSpan.className = 'chip-close';
+        closeSpan.innerHTML = '&times;';
+        closeSpan.onclick = onRemove;
+        chip.appendChild(labelSpan);
+        chip.appendChild(closeSpan);
+        container.appendChild(chip);
+      };
+
+      if (memFilters.search) pushChip(`Búsqueda: "${memFilters.search}"`, () => clearMemSearch());
+      if (memFilters.ubicacion) pushChip(`Ubicación: ${memFilters.ubicacion}`, () => { document.getElementById('memFilterUbicacion').value = ''; applyMembretadaFilters(); });
+      if (memFilters.notaria) pushChip(`Notaría: ${memFilters.notaria}`, () => { document.getElementById('memFilterNotaria').value = ''; applyMembretadaFilters(); });
+      if (memFilters.anio) pushChip(`Año: ${memFilters.anio}`, () => { document.getElementById('memFilterAnio').value = ''; applyMembretadaFilters(); });
+      if (memFilters.estado) pushChip(`Estado: ${memFilters.estado}`, () => { document.getElementById('memFilterEstado').value = ''; applyMembretadaFilters(); });
+
+      memFilters.libros.forEach(libro => {
+        pushChip(`Libro: ${libro}`, () => {
+          memFilters.libros.delete(libro);
+          const cb = Array.from(document.querySelectorAll('#memLibroCheckboxList input')).find(el => el.value === libro);
+          if (cb) cb.checked = false;
+          applyMembretadaFilters();
+        });
+      });
+
+      memFilters.empresas.forEach(emp => {
+        pushChip(`Empresa: ${emp}`, () => {
+          memFilters.empresas.delete(emp);
+          const cb = Array.from(document.querySelectorAll('#memEmpresaCheckboxList input')).find(el => el.value === emp);
+          if (cb) cb.checked = false;
+          applyMembretadaFilters();
+        });
+      });
+
+      bar.style.display = hasFilters ? 'flex' : 'none';
+    }
+
+    function switchMemView(view) {
+      currentMemView = view === 'table' ? 'table' : 'cards';
+      document.getElementById('btnMemViewCards').classList.toggle('active', currentMemView === 'cards');
+      document.getElementById('btnMemViewTable').classList.toggle('active', currentMemView === 'table');
+      renderMembretadasData();
+    }
+
+    function getEstadoBadgeClass(estado) {
+      if (estado === 'En uso') return 'badge-estado-en-uso';
+      if (estado === 'Agotado') return 'badge-estado-agotado';
+      return 'badge-estado-disponible';
+    }
+
+    function renderMembretadasData() {
+      const emptyEl = document.getElementById('memEmptyState');
+      const cardsEl = document.getElementById('memCardsViewSection');
+      const tableEl = document.getElementById('memTableViewSection');
+
+      if (currentFilteredMembretadas.length === 0) {
+        emptyEl.style.display = 'block';
+        cardsEl.style.display = 'none';
+        tableEl.style.display = 'none';
+        return;
+      }
+
+      emptyEl.style.display = 'none';
+      if (currentMemView === 'table') {
+        cardsEl.style.display = 'none';
+        tableEl.style.display = 'block';
+        renderMembretadasTable();
+      } else {
+        tableEl.style.display = 'none';
+        cardsEl.style.display = 'grid';
+        renderMembretadasCards();
+      }
+    }
+
+    function expandMembretadaPackets(item) {
+      const totalPackets = Math.max(1, parseInt(item.paquetes, 10) || 1);
+      const totalHojas = Number(item.cantidadHojas) || 0;
+      const startNum = parseInt(item.folioInicio, 10) || 1;
+      const endNum = parseInt(item.folioFin, 10) || (totalHojas > 0 ? startNum + totalHojas - 1 : startNum);
+      const padLen = Math.max(3, String(item.folioInicio || '001').length, String(item.folioFin || totalHojas).length);
+
+      if (totalPackets <= 1) {
+        return [{
+          ...item,
+          packetIndex: 1,
+          totalPackets: 1,
+          packetHojas: totalHojas,
+          packetFolioInicio: item.folioInicio || String(startNum).padStart(padLen, '0'),
+          packetFolioFin: item.folioFin || String(endNum).padStart(padLen, '0')
+        }];
+      }
+
+      const span = Math.max(totalPackets, (endNum - startNum + 1));
+      const baseCount = Math.floor(span / totalPackets);
+      const remainder = span % totalPackets;
+      const packets = [];
+      let cursor = startNum;
+
+      for (let idx = 1; idx <= totalPackets; idx++) {
+        const count = baseCount + (idx <= remainder ? 1 : 0);
+        const pStart = cursor;
+        const pEnd = cursor + count - 1;
+        cursor = pEnd + 1;
+        packets.push({
+          ...item,
+          packetIndex: idx,
+          totalPackets,
+          packetHojas: count,
+          packetFolioInicio: String(pStart).padStart(padLen, '0'),
+          packetFolioFin: String(pEnd).padStart(padLen, '0')
+        });
+      }
+      return packets;
+    }
+
+    function renderMembretadasCards() {
+      const container = document.getElementById('memCardsViewSection');
+      container.innerHTML = '';
+      const term = memFilters.search;
+
+      currentFilteredMembretadas.forEach(item => {
+        const empColor = getCompanyColor(item.empresa);
+        const empBg = hexToRgba(empColor, 0.12);
+        const zipLabel = item.zipNumero || item.id;
+        const disponibles = item.hojasDisponibles !== undefined && item.hojasDisponibles !== '' ? Number(item.hojasDisponibles) : Number(item.cantidadHojas);
+        const hasDiff = disponibles !== Number(item.cantidadHojas);
+        const totalPackets = Math.max(1, parseInt(item.paquetes, 10) || 1);
+        const packets = totalPackets > 1 ? expandMembretadaPackets(item) : [];
+        const packetRangeHint = packets.length > 1
+          ? packets.map(p => `P${p.packetIndex}: ${p.packetFolioInicio}–${p.packetFolioFin}`).join(' · ')
+          : '';
+
+        const card = document.createElement('div');
+        card.className = 'folio-block-card';
+        card.innerHTML = `
+          <div class="spine-edge-rule" style="background:${empColor};"></div>
+          <span class="mem-zip-stamp" title="Archivo origen: ${escapeHtml(item.zipArchivo || (zipLabel + '.zip'))}">ZIP #${escapeHtml(String(zipLabel))}</span>
+
+          <div class="mem-card-header">
+            <span class="badge badge-empresa" style="background:${empBg}; color:${empColor}; border-color:${empColor};">
+              <span class="color-pip" style="background:${empColor};"></span>
+              ${highlightText(item.empresa, term)}
+            </span>
+            <span class="badge ${getEstadoBadgeClass(item.estado)}">${escapeHtml(item.estado || 'Disponible')}</span>
+            <span class="spine-meta-pill">📍 ${highlightText(item.ubicacion || 'Estante Izquierdo', term)}</span>
+            ${totalPackets > 1 ? `<span class="badge" style="background:var(--gold-soft); color:var(--gold); border-color:var(--gold-border);">📦 ${totalPackets} paquetes</span>` : ''}
+          </div>
+
+          <div>
+            <h3 class="mem-card-title">
+              ${highlightText(item.libro, term)}${item.numeroLibro ? ` <span style="font-weight:400; color:var(--ink-secondary);">· ${highlightText(item.numeroLibro, term)}</span>` : ''}
+            </h3>
+            <div class="mem-card-subtitle">
+              ${item.ruc ? `RUC ${highlightText(item.ruc, term)}` : ''}${item.razonSocial ? ` · ${highlightText(item.razonSocial, term)}` : ''}
+            </div>
+          </div>
+
+          <div class="mem-ledger-box">
+            <div class="mem-sheets-stat">
+              <div class="mem-sheets-num">${escapeHtml(String(item.cantidadHojas))}</div>
+              <div class="mem-sheets-caption">hojas (${escapeHtml(item.tipoFolios || 'Simples')})</div>
+              ${item.folioInicio || item.folioFin ? `<div style="font-size:0.66rem; color:var(--ink-tertiary); margin-top:0.15rem; font-variant-numeric:tabular-nums;">Folios ${escapeHtml(item.folioInicio || '001')}–${escapeHtml(item.folioFin || String(item.cantidadHojas))}</div>` : ''}
+              ${packetRangeHint ? `<div style="font-size:0.64rem; color:var(--gold); font-weight:600; margin-top:0.15rem; font-variant-numeric:tabular-nums;">${escapeHtml(packetRangeHint)}</div>` : ''}
+              ${hasDiff ? `<div style="font-size:0.66rem; color:var(--gold); font-weight:700; margin-top:0.15rem;">${escapeHtml(String(disponibles))} disp.</div>` : ''}
+            </div>
+            <div class="mem-notary-details">
+              <div class="mem-notary-line">
+                <span class="mem-notary-label">Notaría</span>
+                <span class="mem-notary-val">${highlightText(item.notaria, term)}</span>
+              </div>
+              <div class="mem-notary-line">
+                <span class="mem-notary-label">Legalización</span>
+                <span class="mem-notary-val">${highlightText(item.fechaLegalizacion || '—', term)}</span>
+              </div>
+              <div class="mem-notary-line">
+                <span class="mem-notary-label">Reg. Notarial</span>
+                <span class="mem-notary-val">${highlightText(item.registroNotarial || '—', term)}</span>
+              </div>
+            </div>
+          </div>
+
+          ${item.notas ? `<div class="spine-card-notes">${highlightText(item.notas, term)}</div>` : ''}
+
+          <div class="spine-card-footer">
+            <span style="font-family:var(--font-serif); font-style:italic; font-size:0.78rem; color:var(--ink-tertiary);">
+              ${escapeHtml(item.zipArchivo || (zipLabel + '.zip'))} · Bloque #${item.id}
+            </span>
+            <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-linen" onclick="openCaratulaModal(${item.id})" title="Imprimir o descargar carátula en PDF">
+                🏷️ ${totalPackets > 1 ? `${totalPackets} Carátulas PDF` : 'Carátula PDF'}
+              </button>
+              <button type="button" class="btn btn-sm btn-linen" onclick="openMembretadaEditModal(${item.id})" title="Editar bloque">
+                Editar
+              </button>
+              <button type="button" class="btn btn-sm btn-danger-outline" onclick="confirmMembretadaDelete(${item.id})" title="Eliminar bloque">
+                Eliminar
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderMembretadasTable() {
+      const tbody = document.getElementById('memTableBody');
+      tbody.innerHTML = '';
+      const term = memFilters.search;
+
+      currentFilteredMembretadas.forEach(item => {
+        const empColor = getCompanyColor(item.empresa);
+        const empBg = hexToRgba(empColor, 0.12);
+        const zipLabel = item.zipNumero || item.id;
+        const disponibles = item.hojasDisponibles !== undefined && item.hojasDisponibles !== '' ? Number(item.hojasDisponibles) : Number(item.cantidadHojas);
+        const hasDiff = disponibles !== Number(item.cantidadHojas);
+
+        const totalPackets = Math.max(1, parseInt(item.paquetes, 10) || 1);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="td-num">ZIP #${escapeHtml(String(zipLabel))}</td>
+          <td>
+            <span class="badge badge-empresa" style="background:${empBg}; color:${empColor}; border-color:${empColor};">
+              <span class="color-pip" style="background:${empColor};"></span>
+              ${highlightText(item.empresa, term)}
+            </span>
+            ${item.ruc ? `<div style="font-size:0.7rem; color:var(--ink-tertiary); margin-top:0.2rem;">RUC ${highlightText(item.ruc, term)}</div>` : ''}
+          </td>
+          <td class="td-title">
+            <div>${highlightText(item.libro, term)}${item.numeroLibro ? ` · ${highlightText(item.numeroLibro, term)}` : ''}</div>
+            <div style="font-family:var(--font-sans); font-size:0.7rem; color:var(--ink-tertiary); font-weight:400;">
+              Folios ${escapeHtml(item.folioInicio || '001')} al ${escapeHtml(item.folioFin || String(item.cantidadHojas))} (${escapeHtml(item.tipoFolios || 'Simples')})
+            </div>
+          </td>
+          <td>
+            <strong style="font-family:var(--font-serif); font-size:1.05rem; color:var(--gold);">${escapeHtml(String(item.cantidadHojas))}</strong>
+            <span style="font-size:0.72rem; color:var(--ink-secondary);"> hojas</span>
+            ${totalPackets > 1 ? `<div style="font-size:0.68rem; color:var(--gold); font-weight:600;">${totalPackets} paquetes</div>` : ''}
+            ${hasDiff ? `<div style="font-size:0.68rem; color:var(--gold); font-weight:600;">${escapeHtml(String(disponibles))} disp.</div>` : ''}
+          </td>
+          <td><strong>${highlightText(item.notaria, term)}</strong></td>
+          <td>
+            <div>${highlightText(item.fechaLegalizacion || '—', term)}</div>
+            ${item.registroNotarial ? `<div style="font-size:0.7rem; color:var(--ink-tertiary);">Reg. ${highlightText(item.registroNotarial, term)}</div>` : ''}
+          </td>
+          <td><span class="badge badge-ubicacion" style="background:var(--surface-warm); color:var(--ink-primary); border-color:var(--rule-medium);">📍 ${highlightText(item.ubicacion || 'Estante Izquierdo', term)}</span></td>
+          <td><span class="badge ${getEstadoBadgeClass(item.estado)}">${escapeHtml(item.estado || 'Disponible')}</span></td>
+          <td style="text-align:right;">
+            <div style="display:flex; align-items:center; justify-content:flex-end; gap:0.25rem;">
+              <button type="button" class="btn-subtle btn-sm" onclick="openCaratulaModal(${item.id})" title="Carátula PDF" style="padding:0.25rem 0.4rem; border:1px solid var(--rule-fine);">🏷️</button>
+              <button type="button" class="btn-subtle btn-sm" onclick="openMembretadaEditModal(${item.id})" title="Editar" style="padding:0.25rem 0.4rem; border:1px solid var(--rule-fine);">✏</button>
+              <button type="button" class="btn-subtle btn-sm" onclick="confirmMembretadaDelete(${item.id})" title="Eliminar" style="padding:0.25rem 0.4rem; border:1px solid var(--rule-fine); color:#C0392B;">🗑</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // --- Membretadas CRUD Modal ---
+    function onMemCantidadChange() {
+      const idVal = document.getElementById('memFormId').value;
+      const qty = document.getElementById('memFormCantidadHojas').value;
+      if (!idVal && qty) {
+        document.getElementById('memFormHojasDisponibles').value = qty;
+        const finEl = document.getElementById('memFormFolioFin');
+        if (!finEl.dataset.manual) {
+          finEl.value = String(qty).padStart(3, '0');
+        }
+      }
+    }
+
+    function openMembretadaAddModal() {
+      document.getElementById('memModalTitle').textContent = 'Nuevo Bloque de Hojas Legalizadas';
+      document.getElementById('memModalSubmitBtn').textContent = 'Guardar Bloque';
+      document.getElementById('membretadaForm').reset();
+      document.getElementById('memFormId').value = '';
+      const nextZip = membretadaData.length > 0 ? Math.max(...membretadaData.map(m => parseInt(m.zipNumero, 10) || m.id || 0)) + 1 : 1;
+      document.getElementById('memFormZipNumero').value = String(nextZip);
+      document.getElementById('memFormFolioInicio').value = '001';
+      document.getElementById('memFormFolioFin').value = '';
+      delete document.getElementById('memFormFolioFin').dataset.manual;
+      document.getElementById('memFormTipoFolios').value = 'Simples';
+      document.getElementById('memFormUbicacion').value = 'Estante Izquierdo';
+      document.getElementById('memFormEstado').value = 'Disponible';
+      document.getElementById('memFormPaquetes').value = '1';
+      document.getElementById('memFormAnioLibro').value = String(new Date().getFullYear());
+      document.getElementById('membretadaModal').classList.add('active');
+      document.getElementById('memFormEmpresa').focus();
+    }
+
+    function openMembretadaEditModal(id) {
+      const item = membretadaData.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById('memModalTitle').textContent = `Editar Bloque ZIP #${item.zipNumero || item.id}`;
+      document.getElementById('memModalSubmitBtn').textContent = 'Guardar Cambios';
+      document.getElementById('memFormId').value = item.id;
+      document.getElementById('memFormEmpresa').value = item.empresa || '';
+      document.getElementById('memFormZipNumero').value = item.zipNumero || String(item.id);
+      document.getElementById('memFormRazonSocial').value = item.razonSocial || '';
+      document.getElementById('memFormRuc').value = item.ruc || '';
+      document.getElementById('memFormLibro').value = item.libro || '';
+      document.getElementById('memFormNumeroLibro').value = item.numeroLibro || '';
+      document.getElementById('memFormCantidadHojas').value = item.cantidadHojas || '';
+      document.getElementById('memFormHojasDisponibles').value = item.hojasDisponibles !== undefined ? item.hojasDisponibles : item.cantidadHojas;
+      document.getElementById('memFormFolioInicio').value = item.folioInicio || '001';
+      document.getElementById('memFormFolioFin').value = item.folioFin || String(item.cantidadHojas || '');
+      document.getElementById('memFormFolioFin').dataset.manual = '1';
+      document.getElementById('memFormTipoFolios').value = item.tipoFolios || 'Simples';
+      document.getElementById('memFormNotaria').value = item.notaria || '';
+      document.getElementById('memFormRegistroNotarial').value = item.registroNotarial || '';
+      document.getElementById('memFormFechaLegalizacion').value = item.fechaLegalizacion || '';
+      document.getElementById('memFormAnioLibro').value = item.anioLibro || '';
+      document.getElementById('memFormUbicacion').value = item.ubicacion || 'Estante Izquierdo';
+      document.getElementById('memFormEstado').value = item.estado || 'Disponible';
+      document.getElementById('memFormPaquetes').value = String(Math.max(1, parseInt(item.paquetes, 10) || 1));
+      document.getElementById('memFormNotas').value = item.notas || '';
+
+      document.getElementById('membretadaModal').classList.add('active');
+    }
+
+    function closeMembretadaModal() {
+      document.getElementById('membretadaModal').classList.remove('active');
+    }
+
+    function handleMemModalBackdropClick(e) {
+      if (e.target.id === 'membretadaModal') closeMembretadaModal();
+    }
+
+    function handleMembretadaFormSubmit(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('memFormId').value;
+      const empresa = document.getElementById('memFormEmpresa').value.trim();
+      const zipNumero = document.getElementById('memFormZipNumero').value.trim();
+      const razonSocial = document.getElementById('memFormRazonSocial').value.trim();
+      const ruc = document.getElementById('memFormRuc').value.trim();
+      const libro = document.getElementById('memFormLibro').value.trim();
+      const numeroLibro = document.getElementById('memFormNumeroLibro').value.trim();
+      const cantidadHojas = parseInt(document.getElementById('memFormCantidadHojas').value, 10) || 0;
+      const dispRaw = document.getElementById('memFormHojasDisponibles').value.trim();
+      const hojasDisponibles = dispRaw === '' ? cantidadHojas : (parseInt(dispRaw, 10) || 0);
+      const folioInicio = document.getElementById('memFormFolioInicio').value.trim() || '001';
+      const folioFin = document.getElementById('memFormFolioFin').value.trim() || String(cantidadHojas).padStart(3, '0');
+      const tipoFolios = document.getElementById('memFormTipoFolios').value;
+      const notaria = document.getElementById('memFormNotaria').value.trim();
+      const registroNotarial = document.getElementById('memFormRegistroNotarial').value.trim();
+      const fechaLegalizacion = document.getElementById('memFormFechaLegalizacion').value.trim();
+      let anioLibro = document.getElementById('memFormAnioLibro').value.trim();
+      if (!anioLibro && fechaLegalizacion) {
+        const m = fechaLegalizacion.match(/(\d{4})/);
+        if (m) anioLibro = m[1];
+      }
+      const ubicacion = document.getElementById('memFormUbicacion').value.trim() || 'Estante Izquierdo';
+      const estado = document.getElementById('memFormEstado').value || 'Disponible';
+      const paquetes = Math.max(1, parseInt(document.getElementById('memFormPaquetes').value, 10) || 1);
+      const notas = document.getElementById('memFormNotas').value.trim();
+
+      if (!empresa || !libro || !notaria || cantidadHojas <= 0) {
+        showToast('Empresa, Libro, Notaría y Cantidad de hojas son obligatorios', 'danger');
+        return;
+      }
+
+      if (idVal) {
+        const targetId = Number(idVal);
+        const index = membretadaData.findIndex(m => m.id === targetId);
+        if (index !== -1) {
+          membretadaData[index] = {
+            ...membretadaData[index],
+            zipNumero: zipNumero || String(targetId),
+            zipArchivo: `${zipNumero || targetId}.zip`,
+            empresa,
+            razonSocial,
+            ruc,
+            libro,
+            numeroLibro,
+            cantidadHojas,
+            hojasDisponibles,
+            folioInicio,
+            folioFin,
+            tipoFolios,
+            notaria,
+            fechaLegalizacion,
+            anioLibro,
+            registroNotarial,
+            ubicacion,
+            estado,
+            paquetes,
+            notas
+          };
+          saveMembretadasData();
+          populateMembretadaFilterOptions();
+          populateEmpresasDatalist();
+          applyMembretadaFilters();
+          closeMembretadaModal();
+          showToast(`Bloque ZIP #${zipNumero || targetId} actualizado correctamente`, 'success');
+        }
+      } else {
+        const newId = membretadaData.length > 0 ? Math.max(...membretadaData.map(m => m.id)) + 1 : 1;
+        const finalZip = zipNumero || String(newId);
+        const newBlock = {
+          id: newId,
+          zipNumero: finalZip,
+          zipArchivo: `${finalZip}.zip`,
+          empresa,
+          razonSocial,
+          ruc,
+          libro,
+          numeroLibro,
+          cantidadHojas,
+          hojasDisponibles,
+          folioInicio,
+          folioFin,
+          tipoFolios,
+          notaria,
+          fechaLegalizacion,
+          anioLibro,
+          registroNotarial,
+          ubicacion,
+          estado,
+          paquetes,
+          notas
+        };
+        membretadaData.push(newBlock);
+        saveMembretadasData();
+        populateMembretadaFilterOptions();
+        populateEmpresasDatalist();
+        applyMembretadaFilters();
+        closeMembretadaModal();
+        showToast(`Bloque ZIP #${finalZip} (${cantidadHojas} hojas) registrado con éxito`, 'success');
+      }
+    }
+
+    function confirmMembretadaDelete(id) {
+      const item = membretadaData.find(m => m.id === id);
+      if (!item) return;
+      deleteTargetId = id;
+      document.getElementById('deleteConfirmDesc').innerHTML = `¿Confirmas eliminar el bloque <strong>ZIP #${escapeHtml(String(item.zipNumero || item.id))} — ${escapeHtml(item.empresa)} (${escapeHtml(item.libro)})</strong>?`;
+      document.getElementById('confirmDeleteBtn').onclick = executeMembretadaDelete;
+      document.getElementById('deleteConfirmModal').classList.add('active');
+    }
+
+    function executeMembretadaDelete() {
+      if (deleteTargetId !== null) {
+        const removed = membretadaData.find(m => m.id === deleteTargetId);
+        membretadaData = membretadaData.filter(m => m.id !== deleteTargetId);
+        saveMembretadasData();
+        populateMembretadaFilterOptions();
+        populateEmpresasDatalist();
+        applyMembretadaFilters();
+        showToast(`Bloque ZIP #${escapeHtml(String(removed ? (removed.zipNumero || removed.id) : deleteTargetId))} eliminado`, 'danger');
+        closeDeleteModal();
+      }
+    }
+
+    function exportMembretadasToCSV() {
+      const dataToExport = currentFilteredMembretadas.length > 0 ? currentFilteredMembretadas : membretadaData;
+      const headers = [
+        'ID', 'ZIP', 'Empresa', 'Razon_Social', 'RUC', 'Libro', 'Numero_Libro',
+        'Cantidad_Hojas', 'Hojas_Disponibles', 'Folio_Inicio', 'Folio_Fin',
+        'Tipo_Folios', 'Notaria', 'Fecha_Legalizacion', 'Anio', 'Registro_Notarial',
+        'Ubicacion', 'Estado', 'Paquetes', 'Notas'
+      ];
+
+      let csvContent = '\uFEFF';
+      csvContent += headers.map(h => `"${h}"`).join(',') + '\r\n';
+
+      dataToExport.forEach(item => {
+        const row = [
+          item.id,
+          item.zipNumero || item.id,
+          item.empresa || '',
+          item.razonSocial || '',
+          item.ruc || '',
+          item.libro || '',
+          item.numeroLibro || '',
+          item.cantidadHojas || 0,
+          item.hojasDisponibles !== undefined ? item.hojasDisponibles : item.cantidadHojas,
+          item.folioInicio || '',
+          item.folioFin || '',
+          item.tipoFolios || '',
+          item.notaria || '',
+          item.fechaLegalizacion || '',
+          item.anioLibro || '',
+          item.registroNotarial || '',
+          item.ubicacion || '',
+          item.estado || '',
+          Math.max(1, parseInt(item.paquetes, 10) || 1),
+          item.notas || ''
+        ];
+        csvContent += row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',') + '\r\n';
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `hojas_legalizadas_${dateStr}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exportados ${dataToExport.length} bloques de hojas legalizadas a CSV`, 'success');
+    }
+
+    // ==========================================================================
+    // CARÁTULA PDF PARA HOJAS LEGALIZADAS (REEMPLAZO DE POST-IT + ZIP EN ESQUINA)
+    // ==========================================================================
+    function openCaratulaModal(targetKey = '__TODAS__') {
+      populateCaratulaSelect();
+      const select = document.getElementById('caratulaSelect');
+      if (targetKey !== undefined && targetKey !== null) {
+        select.value = String(targetKey);
+      }
+      updateCaratulaPreview();
+      document.getElementById('caratulaModal').classList.add('active');
+    }
+
+    function closeCaratulaModal() {
+      document.getElementById('caratulaModal').classList.remove('active');
+    }
+
+    function handleCaratulaBackdropClick(e) {
+      if (e.target.id === 'caratulaModal') closeCaratulaModal();
+    }
+
+    function populateCaratulaSelect() {
+      const select = document.getElementById('caratulaSelect');
+      select.innerHTML = '';
+
+      const sorted = [...membretadaData].sort((a, b) =>
+        String(a.zipNumero || a.id).localeCompare(String(b.zipNumero || b.id), undefined, { numeric: true })
+      );
+      const totalCaratulas = sorted.reduce((acc, item) => acc + expandMembretadaPackets(item).length, 0);
+
+      const optAll = document.createElement('option');
+      optAll.value = '__TODAS__';
+      optAll.textContent = `📚 Todas las Carátulas (${totalCaratulas} carátulas • ${membretadaData.length} bloques)`;
+      select.appendChild(optAll);
+
+      sorted.forEach(item => {
+        const packets = expandMembretadaPackets(item);
+        const opt = document.createElement('option');
+        opt.value = String(item.id);
+        if (packets.length > 1) {
+          opt.textContent = `ZIP #${item.zipNumero || item.id} — ${item.empresa} (${packets.length} carátulas • ${item.cantidadHojas} hojas)`;
+          select.appendChild(opt);
+          packets.forEach(p => {
+            const subOpt = document.createElement('option');
+            subOpt.value = `${item.id}::${p.packetIndex}`;
+            subOpt.textContent = `   ↳ ZIP #${item.zipNumero || item.id} • Paquete ${p.packetIndex}/${p.totalPackets} (Folios ${p.packetFolioInicio}–${p.packetFolioFin} · ${p.packetHojas} hojas)`;
+            select.appendChild(subOpt);
+          });
+        } else {
+          opt.textContent = `ZIP #${item.zipNumero || item.id} — ${item.empresa} (${item.libro}, ${item.cantidadHojas} hojas)`;
+          select.appendChild(opt);
+        }
+      });
+    }
+
+    function getCaratulaConfig() {
+      return {
+        target: document.getElementById('caratulaSelect').value || '__TODAS__',
+        size: document.getElementById('caratulaSizeSelect').value || 'a5',
+        showHeader: document.getElementById('caratulaOptHeader').checked,
+        showNotarial: document.getElementById('caratulaOptNotarial').checked,
+        showNotas: document.getElementById('caratulaOptNotas').checked,
+        showControl: document.getElementById('caratulaOptControl').checked,
+        showBorder: document.getElementById('caratulaOptBorder').checked
+      };
+    }
+
+    function onCaratulaConfigChange() {
+      updateCaratulaPreview();
+    }
+
+    function getCaratulaTargetPackets(target) {
+      const sorted = [...membretadaData].sort((a, b) =>
+        String(a.zipNumero || a.id).localeCompare(String(b.zipNumero || b.id), undefined, { numeric: true })
+      );
+      if (target === '__TODAS__') {
+        return sorted.flatMap(item => expandMembretadaPackets(item));
+      }
+      const targetStr = String(target);
+      if (targetStr.includes('::')) {
+        const [idPart, pktPart] = targetStr.split('::');
+        const found = membretadaData.find(m => String(m.id) === idPart);
+        if (!found) return [];
+        return expandMembretadaPackets(found).filter(p => String(p.packetIndex) === pktPart);
+      }
+      const found = membretadaData.find(m => String(m.id) === targetStr);
+      return found ? expandMembretadaPackets(found) : [];
+    }
+
+    function updateCaratulaPreview() {
+      const config = getCaratulaConfig();
+      const container = document.getElementById('caratulaPreviewInner');
+      const packets = getCaratulaTargetPackets(config.target);
+
+      if (packets.length === 0) {
+        container.innerHTML = '<div style="color:#FFF; text-align:center; padding:2rem;">No hay bloques registrados para generar carátulas.</div>';
+        return;
+      }
+
+      container.innerHTML = packets.map((pkt, idx) =>
+        generateSingleCaratulaHTML(pkt, config, idx < packets.length - 1)
+      ).join('');
+    }
+
+    function generateSingleCaratulaHTML(item, config, hasPageBreak = false) {
+      const rawColor = getCompanyColor(item.empresa);
+      const printEmpColor = rawColor.startsWith('var(') ? '#B38622' : rawColor;
+      const zipTag = item.zipNumero || item.id;
+      const totalPackets = item.totalPackets || Math.max(1, parseInt(item.paquetes, 10) || 1);
+      const packetIndex = item.packetIndex || 1;
+      const isSplit = totalPackets > 1;
+      const hojasMostrar = isSplit ? (item.packetHojas || item.cantidadHojas) : item.cantidadHojas;
+      const folioInicio = isSplit ? item.packetFolioInicio : (item.folioInicio || '001');
+      const folioFin = isSplit ? item.packetFolioFin : (item.folioFin || String(item.cantidadHojas).padStart(3, '0'));
+      const today = new Date();
+      const printDate = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+      return `
+        <div class="caratula-sheet caratula-size-${config.size} ${config.showBorder ? 'caratula-cut-guide' : ''} ${hasPageBreak ? 'print-page-break' : ''}">
+          <div class="caratula-frame">
+            <div class="caratula-zip-corner">ZIP #${escapeHtml(String(zipTag))}</div>
+
+            ${config.showHeader ? `
+              <div class="caratula-header">
+                <div class="plabel-logo" style="width:34px; height:34px; font-size:1.2rem;">A</div>
+                <div>
+                  <div class="plabel-company-name" style="font-size:1rem;">AVANTE CONSULTORES</div>
+                  <div class="plabel-company-sub">CUSTODIA DE HOJAS SUELTAS LEGALIZADAS</div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="caratula-kicker">${isSplit ? `Hojas Legalizadas • Paquete ${packetIndex} de ${totalPackets}` : 'Hojas Legalizadas • Rótulo de Sobre'}</div>
+
+            <div class="caratula-company-box" style="border-left-color:${printEmpColor};">
+              <div class="caratula-company-label">Empresa / Titular</div>
+              <div class="caratula-company-name">${escapeHtml(item.empresa)}</div>
+              ${(item.ruc || item.razonSocial) ? `
+                <div class="caratula-company-sub">
+                  ${item.ruc ? `R.U.C. ${escapeHtml(item.ruc)}` : ''}${item.ruc && item.razonSocial ? ' · ' : ''}${item.razonSocial ? escapeHtml(item.razonSocial) : ''}
+                </div>
+              ` : ''}
+            </div>
+
+            <div>
+              <div class="caratula-book-title">${escapeHtml(item.libro)}</div>
+              ${item.numeroLibro || item.anioLibro || isSplit ? `
+                <div class="caratula-book-sub">
+                  ${[item.numeroLibro, item.anioLibro ? `Ejercicio ${item.anioLibro}` : '', isSplit ? `Paquete ${packetIndex} de ${totalPackets}` : ''].filter(Boolean).map(escapeHtml).join(' · ')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="caratula-folio-hero">
+              <div class="caratula-folio-cell">
+                <span class="caratula-cell-label">${isSplit ? 'Hojas en Paquete' : 'Cantidad de Hojas'}</span>
+                <span class="caratula-cell-value">${escapeHtml(String(hojasMostrar))}</span>
+                <span class="caratula-cell-note">${isSplit ? `Folios ${escapeHtml(item.tipoFolios || 'Simples')} (de ${escapeHtml(String(item.cantidadHojas))})` : `Folios ${escapeHtml(item.tipoFolios || 'Simples')}`}</span>
+              </div>
+              <div class="caratula-folio-cell">
+                <span class="caratula-cell-label">Rango de Folios</span>
+                <span class="caratula-cell-value" style="font-size:1.05rem;">${escapeHtml(folioInicio)} al ${escapeHtml(folioFin)}</span>
+                <span class="caratula-cell-note">${isSplit ? `Paquete ${packetIndex} de ${totalPackets}` : 'Numeración sellada'}</span>
+              </div>
+              <div class="caratula-folio-cell">
+                <span class="caratula-cell-label">Ubicación</span>
+                <span class="caratula-cell-value" style="font-size:0.95rem;">${escapeHtml(item.ubicacion || 'Estante Izquierdo')}</span>
+                <span class="caratula-cell-note">Estado: ${escapeHtml(item.estado || 'Disponible')}</span>
+              </div>
+            </div>
+
+            ${config.showNotarial ? `
+              <div class="caratula-notarial-grid">
+                <div>
+                  <div class="caratula-cell-label">Notaría</div>
+                  <div class="caratula-notarial-val">${escapeHtml(item.notaria)}</div>
+                </div>
+                <div>
+                  <div class="caratula-cell-label">N.º Registro Cronológico</div>
+                  <div class="caratula-notarial-val">${escapeHtml(item.registroNotarial || '—')}</div>
+                </div>
+                <div>
+                  <div class="caratula-cell-label">Fecha de Legalización</div>
+                  <div class="caratula-notarial-val">${escapeHtml(item.fechaLegalizacion || '—')}</div>
+                </div>
+                <div>
+                  <div class="caratula-cell-label">Archivo de Origen</div>
+                  <div class="caratula-notarial-val">${escapeHtml(item.zipArchivo || (`${zipTag}.zip`))}${isSplit ? ` (${packetIndex}/${totalPackets})` : ''}</div>
+                </div>
+              </div>
+            ` : ''}
+
+            ${config.showNotas && item.notas ? `
+              <div class="caratula-notes-box">
+                <strong>Observaciones:</strong> ${escapeHtml(item.notas)}
+              </div>
+            ` : ''}
+
+            ${config.showControl ? `
+              <div class="caratula-control-footer">
+                <div class="caratula-usage-strip">
+                  <span>Uso actual: Folio ________ al ________</span>
+                  <span>[ ] En uso &nbsp; [ ] Completo</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:0.75rem;">
+                  <div style="font-size:0.58rem; color:#64748B; line-height:1.35;">
+                    Reemplaza etiqueta adhesiva física.<br>
+                    <strong>Rotulado:</strong> ${printDate}
+                  </div>
+                  <div style="text-align:center; min-width:140px;">
+                    <div style="border-bottom:1.5px solid #0D1627; height:24px; margin-bottom:0.2rem;"></div>
+                    <div style="font-size:0.58rem; font-weight:700; color:#090F1B; text-transform:uppercase;">Control / Custodia</div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function executePrintCaratula() {
+      const config = getCaratulaConfig();
+      const previewHTML = document.getElementById('caratulaPreviewInner').innerHTML;
+
+      let pageRule = '@page { size: A5 portrait; margin: 7mm; }';
+      if (config.size === 'a4') {
+        pageRule = '@page { size: A4 portrait; margin: 10mm; }';
+      } else if (config.size === 'postit') {
+        pageRule = '@page { size: 100mm 150mm; margin: 5mm; }';
+      }
+
+      const printStyles = `
+        @import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+        :root { --gold: #B38622; }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          padding: 0;
+          background: #FFFFFF;
+          color: #0D1627;
+          font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+        }
+        .caratula-sheet {
+          background: #FFFFFF !important;
+          color: #0D1627 !important;
+          margin: 0 auto;
+          box-sizing: border-box;
+          width: 100%;
+          max-width: 100%;
+          padding: ${config.size === 'postit' ? '3.5mm' : '5mm'};
+          display: flex;
+          flex-direction: column;
+        }
+        .caratula-size-a5 { height: 188mm; min-height: 188mm; }
+        .caratula-size-postit { height: 134mm; min-height: 134mm; }
+        .caratula-size-a4 { height: 268mm; min-height: 268mm; }
+        .caratula-cut-guide { border: 1.5px dashed #94A3B8; }
+        .caratula-frame {
+          border: 2px solid #0D1627;
+          padding: ${config.size === 'postit' ? '0.55rem 0.65rem' : '1.05rem 1.15rem'};
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: ${config.size === 'postit' ? '0.35rem' : '0.8rem'};
+          position: relative;
+          background: #FFFFFF;
+        }
+        .caratula-zip-corner {
+          position: absolute;
+          top: 8px;
+          right: 10px;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          padding: 2px 6px;
+          border: 1px solid #94A3B8;
+          border-radius: 2px;
+          background: #F8FAFC !important;
+          color: #334155;
+          font-variant-numeric: tabular-nums;
+          -webkit-print-color-adjust: exact;
+        }
+        .caratula-header {
+          display: flex;
+          align-items: center;
+          gap: 0.65rem;
+          padding-right: 4.5rem;
+          padding-bottom: ${config.size === 'postit' ? '0.35rem' : '0.6rem'};
+          border-bottom: 1.5px solid #0D1627;
+        }
+        .plabel-logo {
+          width: 34px; height: 34px; background: #090F1B !important; color: #DFB15B !important;
+          font-family: 'Newsreader', serif; font-weight: 700; font-size: 1.2rem;
+          display: flex; align-items: center; justify-content: center;
+          border-radius: 4px; border: 1.5px solid #DFB15B; -webkit-print-color-adjust: exact;
+        }
+        .plabel-company-name { font-family: 'Newsreader', serif; font-weight: 700; color: #090F1B; }
+        .plabel-company-sub { font-size: 0.6rem; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.06em; }
+        .caratula-kicker {
+          font-size: 0.64rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          color: #B38622;
+          text-transform: uppercase;
+          padding-right: 4.5rem;
+        }
+        .caratula-company-box {
+          border-left: 5px solid #B38622;
+          background: #FAF8F5 !important;
+          padding: ${config.size === 'postit' ? '0.35rem 0.55rem' : '0.55rem 0.75rem'};
+          border-top: 1px solid #E2D9C8;
+          border-right: 1px solid #E2D9C8;
+          border-bottom: 1px solid #E2D9C8;
+          -webkit-print-color-adjust: exact;
+        }
+        .caratula-company-label { font-size: 0.58rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; }
+        .caratula-company-name { font-family: 'Newsreader', serif; font-size: ${config.size === 'postit' ? '0.96rem' : '1.15rem'}; font-weight: 700; color: #090F1B; line-height: 1.18; margin-top: 0.08rem; }
+        .caratula-company-sub { font-size: ${config.size === 'postit' ? '0.6rem' : '0.68rem'}; color: #334155; margin-top: 0.12rem; font-variant-numeric: tabular-nums; }
+        .caratula-book-title { font-family: 'Newsreader', serif; font-size: ${config.size === 'postit' ? '1.1rem' : '1.5rem'}; font-weight: 700; color: #090F1B; line-height: 1.15; }
+        .caratula-book-sub { font-size: ${config.size === 'postit' ? '0.74rem' : '0.82rem'}; font-weight: 600; color: #334155; margin-top: 0.1rem; }
+        .caratula-folio-hero {
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          border: 1.5px solid #0D1627;
+          background: #FAF8F5 !important;
+          -webkit-print-color-adjust: exact;
+        }
+        .caratula-folio-cell { padding: ${config.size === 'postit' ? '0.35rem 0.45rem' : '0.5rem 0.6rem'}; border-right: 1px solid #CBD5E1; display: flex; flex-direction: column; justify-content: center; }
+        .caratula-folio-cell:last-child { border-right: none; }
+        .caratula-cell-label { font-size: 0.56rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; }
+        .caratula-cell-value { font-family: 'Newsreader', serif; font-size: ${config.size === 'postit' ? '0.96rem' : '1.3rem'}; font-weight: 700; color: #090F1B; line-height: 1.15; margin-top: 0.08rem; font-variant-numeric: tabular-nums; }
+        .caratula-cell-note { font-size: 0.6rem; color: #475569; margin-top: 0.06rem; }
+        .caratula-notarial-grid {
+          display: grid; grid-template-columns: 1fr 1fr; gap: ${config.size === 'postit' ? '0.25rem 0.5rem' : '0.4rem 0.7rem'};
+          border: 1px solid #CBD5E1; border-radius: 3px; padding: ${config.size === 'postit' ? '0.35rem 0.55rem' : '0.5rem 0.7rem'}; background: #FFFFFF;
+        }
+        .caratula-notarial-val { font-size: ${config.size === 'postit' ? '0.68rem' : '0.76rem'}; font-weight: 700; color: #090F1B; font-variant-numeric: tabular-nums; }
+        .caratula-notes-box { border-left: 3px solid #B38622; background: #F8FAFC !important; padding: ${config.size === 'postit' ? '0.25rem 0.45rem' : '0.35rem 0.6rem'}; font-size: ${config.size === 'postit' ? '0.6rem' : '0.68rem'}; color: #334155; line-height: 1.28; -webkit-print-color-adjust: exact; }
+        .caratula-control-footer { margin-top: auto; padding-top: ${config.size === 'postit' ? '0.35rem' : '0.5rem'}; border-top: 1px solid #0D1627; display: flex; flex-direction: column; gap: ${config.size === 'postit' ? '0.28rem' : '0.4rem'}; }
+        .caratula-usage-strip {
+          display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.35rem;
+          font-size: 0.64rem; color: #1E293B; background: #F8FAFC !important; border: 1px dashed #94A3B8;
+          padding: 0.3rem 0.5rem; -webkit-print-color-adjust: exact;
+        }
+        .print-page-break { page-break-after: always !important; break-after: page !important; }
+        ${pageRule}
+      `;
+
+      try {
+        const printWindow = window.open('', '_blank', 'width=900,height=820');
+        if (printWindow) {
+          printWindow.document.write(`
+            <!DOCTYPE html>
+            <html lang="es">
+            <head>
+              <meta charset="UTF-8">
+              <title>Carátulas Hojas Legalizadas — Avante Consultores</title>
+              <style>${printStyles}</style>
+            </head>
+            <body>
+              ${previewHTML}
+              <script>
+                window.onload = function() {
+                  setTimeout(function() {
+                    window.print();
+                  }, 350);
+                };
+              <\/script>
+            </body>
+            </html>
+          `);
+          printWindow.document.close();
+          showToast('Carátula PDF lista para imprimir o guardar como PDF.', 'success');
+          return;
+        }
+      } catch (err) {
+        console.warn('Popup blocked, falling back to in-page print:', err);
+      }
+
+      const printArea = document.getElementById('printableLabelArea');
+      printArea.innerHTML = previewHTML;
+      printArea.style.display = 'block';
+      setTimeout(() => {
+        window.print();
+        printArea.style.display = 'none';
+      }, 150);
+    }
+
     // --- Utilities ---
     function escapeHtml(str) {
       if (!str) return '';
@@ -9486,6 +12053,9 @@
         closeBulkMoveModal();
         closeDeleteModal();
         closeResetModal();
+        closeBoxLabelModal();
+        closeMembretadaModal();
+        closeCaratulaModal();
       }
     });
 

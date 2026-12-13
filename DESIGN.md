@@ -92,9 +92,10 @@ Se utiliza una combinación dual con propósito funcional estricto:
 
 ## Layout
 
-- **Estructura de Panel Dual**:
-  - **Barra Lateral de Navegación Física (`aside.app-sidebar`)**: Búsqueda en tiempo real, filtro por estanterías (*Izquierda*, *Derecha*, *Encima*, *Almacén* con selector de cajas *C1, C2*), tipos contables (*Compras y Bancos*, *Impuestos SUNAT*, *Ventas*) y selector multi-empresa con contadores en vivo.
-  - **Lienzo de Registro (`main.app-main`)**: Cabecera institucional con métricas continuas de balance y conmutador de tres ópticas (*Tabla Contable*, *Fichas de Lomo*, *Cajas de Almacén*).
+- **Estructura de Panel Dual y Selector de Módulos**:
+  - **Selector de Módulo Separado (`.module-selector-bar`)**: Franja institucional superior sobre la cabecera que permite conmutar entre **Archivadores** y **Hojas Legalizadas** con conteo en vivo y actualización contextual del panel lateral y acciones.
+  - **Barra Lateral de Navegación Física (`aside.app-sidebar`)**: Búsqueda en tiempo real y filtros dedicados según el módulo activo (estanterías/cajas/tipos/bancos en *Archivadores*; ubicación, notaría, libro contable, empresa, año de legalización y estado en *Hojas Legalizadas*).
+  - **Lienzo de Registro (`main.app-main`)**: Cabecera institucional con métricas continuas de balance y conmutador de ópticas (*Tabla Contable*, *Fichas de Lomo*, *Cajas de Almacén* en Archivadores; *Fichas Notariales* y *Tabla Contable* en Hojas Legalizadas).
 - **Rhythm & Grid**: Espaciado consistente basado en múltiplos de 8px (8, 16, 24, 32). Ancho de lectura nunca superior a 80 caracteres en notas.
 
 ## Elevation & Depth
@@ -108,6 +109,7 @@ Se utiliza una combinación dual con propósito funcional estricto:
 
 - **Radios sutiles**: Radios de curvatura contenidos de 4px (`--radius-sm`) para botones y celdas, 8px (`--radius-md`) para contenedores principales y modales. Se prohíben las esquinas exageradamente redondeadas de plantillas de IA.
 - **Detalle Físico de Lomo**: Cada tarjeta de archivador incluye un ojal metálico inferior de extracción (`.spine-card::after`) y un filete lateral con el código de color de la empresa.
+- **Fichas Notariales y Carátulas de Sobre (Hojas Legalizadas)**: Las tarjetas de bloques de hojas legalizadas (`.folio-block-card`) mantienen el filete cromático lateral, una caja actuarial con conteo de folios en `Newsreader` `tabular-nums`, datos de notaría y registro cronológico, más un sello discreto de código ZIP (`.mem-zip-stamp`) en la esquina superior derecha. Las carátulas imprimibles PDF (`.caratula-sheet`) replican esta sobriedad para reemplazar los post-its de sobres en formatos A5, 10×15 cm y A4.
 
 ## Components
 
